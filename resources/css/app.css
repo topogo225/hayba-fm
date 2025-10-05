@@ -1,0 +1,40 @@
+@import './dashboard/abonnements.css';
+@import './dashboard/abonnes.css';
+@import './dashboard/articles.css';
+@import './dashboard/audios.css';
+@import './dashboard/comments.css';
+@import './dashboard/dons.css';
+@import './dashboard/employes.css';
+@import './dashboard/historique.css';
+@import './dashboard/index.css';
+@import './dashboard/newsletter.css';
+@import './dashboard/partenaires.css';
+@import './dashboard/podcasts.css';
+@import './dashboard/publicites.css';
+@import './dashboard/radios.css';
+@import './dashboard/sondage.css';
+@import './dashboard/users.css';
+@import './dashboard/videos.css';
+
+
+
+
+
+@import './user/about.css';
+@import './user/actualites.css';
+@import './user/contribution.css';
+@import './user/index.css';
+@import './user/partenaires.css';
+@import './user/radios.css';
+@import './user/search.css';
+@import './user/show.css';
+
+
+
+
+
+@import './app.css';
+@import './home.css';
+@import './login.css';
+@import './register.css';
+@import './translate.css';
