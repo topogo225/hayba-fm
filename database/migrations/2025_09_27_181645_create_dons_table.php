@@ -14,16 +14,22 @@ return new class extends Migration
     {
         Schema::create('dons', function (Blueprint $table) {
             $table->id();
-            // foreign id
-            $table->foreignIdFor(Client::class)->constrained()->onDelete("CASCADE");
-            // other properties
-            $table->decimal("montant", 10, 2);
-            $table->string('moyen_paiement');
-            $table->date("date_dons");
-            $table->string('devise')->default('XOF');
-            $table->string('reference')->unique();
+            $table->string('nom');
+            $table->string('prenom');
+            $table->string('email');
+            $table->string('telephone');
+            $table->string('nationalite');
+            $table->string('pays');
+            $table->string('ville');
+            $table->string('adresse');
+            $table->string('code_postal');
+            $table->decimal('montant', 10, 2);
+            $table->string('methode_paiement')->nullable();
+            $table->string('transaction_id')->unique();
             $table->string('statut')->default('en_attente');
-            $table->timestamp('date_confirmation')->nullable();
+            $table->string('notify_url')->nullable();
+            $table->string('return_url')->nullable();
+            $table->timestamp('date_heure_don')->useCurrent();
             $table->timestamps();
         });
     }

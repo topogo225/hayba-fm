@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1
--- Généré le : ven. 03 oct. 2025 à 20:11
+-- Généré le : dim. 05 oct. 2025 à 17:47
 -- Version du serveur : 10.4.32-MariaDB
 -- Version de PHP : 8.2.12
 
@@ -157,15 +157,6 @@ CREATE TABLE `articles` (
   `type_article_id` bigint(20) UNSIGNED DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
---
--- Déchargement des données de la table `articles`
---
-
-INSERT INTO `articles` (`id`, `statut_article_id`, `categorie_article_id`, `employe_id`, `titre`, `subtitle`, `slug`, `description`, `image`, `created_at`, `updated_at`, `type_article_id`) VALUES
-(1, 1, 1, 1, 'Communiqué du Conseil National de Sécurité (CNS) du jeudi 2 octobre 2025', 'Réunion du Conseil national de sécurité Une réunion du Conseil National de Sécurité (CNS) s\'est tenue ce jeudi 02 octobre 2025, au Palais de la Présidence de la République, sous la Présidence du Chef de l\'Etat, S.E.M Alassane OUATTARA.', 'communique-du-conseil-national-de-securite-cns-du-jeudi-2-octobre-2025', '<p style=\"text-align: justify;\">Le Pr&eacute;sident de la R&eacute;publique, Son Excellence Monsieur Alassane OUATTARA, a pr&eacute;sid&eacute;, ce jeudi 2 octobre 2025, au Palais de la Pr&eacute;sidence de la R&eacute;publique, une r&eacute;union du Conseil National de S&eacute;curit&eacute;, qui a port&eacute; sur la situation s&eacute;curitaire g&eacute;n&eacute;rale.</p>\r\n<p style=\"text-align: justify;\">Au terme des &eacute;changes, il est apparu que la situation s&eacute;curitaire de notre pays conna&icirc;t une am&eacute;lioration continue sur l&rsquo;ensemble du territoire national.</p>\r\n<p style=\"text-align: justify;\">Concernant le point sp&eacute;cifique des pr&eacute;paratifs des prochaines &eacute;ch&eacute;ances &eacute;lectorales, le Conseil National de S&eacute;curit&eacute; se f&eacute;licite de la mise en place de l&rsquo;op&eacute;ration de s&eacute;curisation de l&rsquo;&eacute;lection pr&eacute;sidentielle du 25 octobre 2025, d&eacute;nomm&eacute;e &laquo; Esp&eacute;rance &raquo;.</p>\r\n<p style=\"text-align: justify;\">Cette op&eacute;ration, qui mobilise 44 000 &eacute;l&eacute;ments des Forces de D&eacute;fense et de S&eacute;curit&eacute;, vise &agrave; garantir un scrutin s&eacute;curis&eacute; et apais&eacute;, &agrave; travers le d&eacute;ploiement de patrouilles mixtes, p&eacute;destres et motoris&eacute;es, sur toute l&rsquo;&eacute;tendue du territoire national.</p>\r\n<p style=\"text-align: justify;\">Dans ce contexte, le Conseil National de S&eacute;curit&eacute; se r&eacute;jouit de la r&eacute;ussite de l&rsquo;exercice de simulation, effectu&eacute; en septembre 2025, en pr&eacute;lude &agrave; l&rsquo;op&eacute;ration &laquo; Esp&eacute;rance &raquo;, et dont l&rsquo;objectif &eacute;tait de renforcer la synergie d&rsquo;action des diff&eacute;rentes unit&eacute;s qui seront d&eacute;ploy&eacute;es sur le terrain, durant la p&eacute;riode &eacute;lectorale.</p>\r\n<p style=\"text-align: justify;\">Le Pr&eacute;sident de la R&eacute;publique, satisfait des activit&eacute;s pr&eacute;paratoires de nos Forces de D&eacute;fense et de S&eacute;curit&eacute;, a adress&eacute; ses f&eacute;licitations aux Ministres en charge de la D&eacute;fense et de la S&eacute;curit&eacute;, aux Grands Commandements, ainsi qu&rsquo;&agrave; l&rsquo;ensemble des acteurs impliqu&eacute;s dans la s&eacute;curisation de notre pays et, notamment, de l&rsquo;&eacute;lection pr&eacute;sidentielle. Il les a, par ailleurs, encourag&eacute;s &agrave; poursuivre leurs efforts pour la tenue, le 25 octobre 2025, du scrutin pr&eacute;sidentiel, dans un climat apais&eacute; et s&eacute;curis&eacute;.</p>\r\n<p style=\"text-align: justify;\">Le Conseil National de S&eacute;curit&eacute; constate, cependant, que depuis la publication, le 8 septembre 2025, par le Conseil Constitutionnel, de la liste d&eacute;finitive des candidats &agrave; l&rsquo;&eacute;lection pr&eacute;sidentielle d&rsquo;octobre prochain, plusieurs individus, dont des responsables politiques, tiennent des propos &agrave; caract&egrave;re x&eacute;nophobe, haineux et subversif, et diffusent de fausses informations de nature &agrave; troubler l&rsquo;ordre public.</p>\r\n<p style=\"text-align: justify;\">&nbsp;</p>\r\n<p style=\"text-align: justify;\">Le Conseil National de S&eacute;curit&eacute;, tout en condamnant fermement ces propos et comportements, qui vont &agrave; l&rsquo;encontre de l&rsquo;esprit de paix et de responsabilit&eacute; qui doit pr&eacute;valoir particuli&egrave;rement en p&eacute;riode &eacute;lectorale, tient &agrave; rappeler que, conform&eacute;ment &agrave; l&rsquo;article 138 de la Constitution : &laquo; Les d&eacute;cisions du 2</p>\r\n<p style=\"text-align: justify;\">Conseil Constitutionnel ne sont susceptibles d&rsquo;aucun recours. Elles s&rsquo;imposent aux pouvoirs publics, &agrave; toute autorit&eacute; administrative, juridictionnelle, militaire et &agrave; toute personne physique ou morale. &raquo;</p>\r\n<p style=\"text-align: justify;\">Par cons&eacute;quent, toute contestation des d&eacute;cisions du Conseil Constitutionnel, de quelque nature qu&rsquo;elle soit, est ill&eacute;gale et expose ses auteurs aux sanctions pr&eacute;vues par la loi.</p>\r\n<p style=\"text-align: justify;\">&Agrave; cet &eacute;gard, les Ministres en charge de la Justice et de la S&eacute;curit&eacute; ont &eacute;t&eacute; instruits &agrave; l&rsquo;effet de prendre toutes les dispositions n&eacute;cessaires pour maintenir l&rsquo;ordre et la s&eacute;curit&eacute;, y compris l&rsquo;interdiction des meetings et manifestations publiques visant &agrave; contester les d&eacute;cisions du Conseil Constitutionnel.</p>\r\n<p style=\"text-align: justify;\">Le Chef de l&rsquo;&Eacute;tat tient, par ailleurs, &agrave; adresser ses f&eacute;licitations &agrave; l&rsquo;ensemble des acteurs engag&eacute;s dans l&rsquo;apaisement du processus &eacute;lectoral. Il f&eacute;licite, en particulier, la Chambre Nationale des Rois et Chefs Traditionnels de C&ocirc;te d&rsquo;Ivoire, pour sa r&eacute;cente tourn&eacute;e de sensibilisation et d&rsquo;&eacute;coute des populations, effectu&eacute;e sur toute l&rsquo;&eacute;tendue du territoire national, pour une &eacute;lection pr&eacute;sidentielle apais&eacute;e.</p>\r\n<p style=\"text-align: justify;\">Le Pr&eacute;sident de la R&eacute;publique f&eacute;licite &eacute;galement les Guides religieux et les acteurs de la soci&eacute;t&eacute; civile pour les actions men&eacute;es en vue de la pr&eacute;servation de la paix, dans notre pays. Le Chef de l&rsquo;&Eacute;tat a, en outre, invit&eacute; ces diff&eacute;rents acteurs &agrave; poursuivre leurs initiatives.</p>\r\n<p style=\"text-align: justify;\">&Agrave; l&rsquo;issue de la r&eacute;union, le Pr&eacute;sident de la R&eacute;publique a r&eacute;it&eacute;r&eacute; ses f&eacute;licitations et encouragements &agrave; l&rsquo;ensemble des personnes, Institutions et structures engag&eacute;es dans la s&eacute;curisation du territoire national. Il a, enfin, tenu &agrave; rassurer les Ivoiriennes et les Ivoiriens, ainsi que les populations &eacute;trang&egrave;res vivant en C&ocirc;te d&rsquo;Ivoire, du bon d&eacute;roulement du processus &eacute;lectoral, dans la qui&eacute;tude et la s&eacute;curit&eacute;.</p>\r\n<p style=\"text-align: justify;\">Fait &agrave; Abidjan, le jeudi 2 octobre 2025</p>\r\n<p style=\"text-align: justify;\">&nbsp;</p>\r\n<p style=\"text-align: justify;\">M. Fid&egrave;le SARASSORO,</p>\r\n<p style=\"text-align: justify;\">&nbsp;</p>\r\n<p style=\"text-align: justify;\">Ministre, Secr&eacute;taire Ex&eacute;cutif du Conseil National de S&eacute;curit&eacute;</p>', 'articles/article-1-1759489276.jpg', '2025-10-03 11:01:16', '2025-10-03 11:01:16', 1),
-(2, 1, 2, 1, 'Côte d’Ivoire/ Présidentielle : l’ordre de passage des 05 candidats dans les médias publics connu après un tirage au sort à l\'ANP', 'Côte d\'Ivoire/Présidentielle 2025 : le Conseil Constitutionnel valide les candidatures d’Alassane Ouattara, Jean-Louis Billon, Ahoua Don Mello, Simone Gbagbo et Henriette Lagou', 'cote-divoire-presidentielle-lordre-de-passage-des-05-candidats-dans-les-medias-publics-connu-apres-un-tirage-au-sort-a-lanp', '<p style=\"text-align: justify;\">L&rsquo;Autorit&eacute; nationale de la presse ( ANP), l&rsquo;organe de r&eacute;gulation des m&eacute;dias imprim&eacute;s et num&eacute;riques en C&ocirc;te d&rsquo;Ivoire, a proc&eacute;d&eacute; au tirage au sort devant d&eacute;terminer l&rsquo;ordre de passage des cinq candidats &agrave; l&rsquo;&eacute;lection pr&eacute;sidentielle dans les organes officiels de presse que sont le quotidien pro-gouvernemental Fraternit&eacute; Matin et l&rsquo;Agence ivoirienne de presse ( AIP).</p>\r\n<p style=\"text-align: justify;\">Cette c&eacute;r&eacute;monie de tirage au sort s\'est d&eacute;roul&eacute;e le jeudi 02 octobre 2025 au si&egrave;ge de l&rsquo;ANP &agrave; Angr&eacute; dans l&rsquo;Est d&rsquo;Abidjan en pr&eacute;sence des repr&eacute;sentants des candidats Alassane Ouattara, Simone Ehivet &Eacute;pouse Gbagbo, Jean-Louis Billon, Ahoua Don Mello et Henriette Lagou.</p>\r\n<p style=\"text-align: justify;\">Ainsi, apr&egrave;s le tirage au sort, le candidat Ahoua Don Mello est le premier choisi &agrave; utiliser les colonnes et les antennes de ces deux organes officiels de presse le 10 octobre prochain.</p>\r\n<p style=\"text-align: justify;\">Il est suivi du pr&eacute;sident sortant Alassane Ouattara dont le passage est pr&eacute;vu le 11 octobre 2025. Le troisi&egrave;me candidat dans cet ordre de passage dans ces deux organes de presse est le candidat Jean-Louis Billon le 13 octobre prochain. Le quatri&egrave;me dans l&rsquo;ordre de passage est la candidate Henriette Lagou le 14 octobre prochain et la candidate Simone Ehivet &eacute;pouse Gbagbo, la cinqui&egrave;me dont le passage est pr&eacute;vu le 15 octobre prochain.</p>\r\n<p style=\"text-align: justify;\">&lsquo;&rsquo; L&rsquo;ANP est &agrave; votre disposition pour que vous puissiez transmettre &agrave; nos concitoyens vos messages essentiels pendant la campagne. Nous sommes &agrave; votre disposition en ce sens que vous aurez nos contacts et en cas de dysfonctionnement avec les m&eacute;dias de service public, vous nous saisissez automatiquement pour que nous puissions r&eacute;agir et rectifier les dysfonctionnements constat&eacute;s. Les points focaux que vous mettrez &agrave; la disposition des m&eacute;dias de service public, il faut que ces points focaux soient actifs&rsquo;&rsquo;, a dit Samba Kon&eacute;, le pr&eacute;sident de l&rsquo;ANP aux repr&eacute;sentants des candidats.</p>\r\n<p style=\"text-align: justify;\">Poursuivant M. Kon&eacute; a insist&eacute; sur la n&eacute;cessit&eacute; de l&rsquo;&eacute;gal acc&egrave;s des candidats &agrave; la presse publique ivoirienne.</p>\r\n<p style=\"text-align: justify;\">&lsquo;&rsquo; C&rsquo;est avec beaucoup de bonheur que nous avons particip&eacute; &agrave; cette s&eacute;ance de travail qui consacre l&rsquo;&eacute;galit&eacute; des chances et l&rsquo;acc&egrave;s &eacute;gal aux m&eacute;dias publics &agrave; tous les candidats pendant cette p&eacute;riode de campagne qui va s&rsquo;ouvrir. Ce sont des modalit&eacute;s d&rsquo;un acc&egrave;s &eacute;gal et des modalit&eacute;s d&rsquo;un traitement de l&rsquo;information ,notamment en direction des organes de presse officiels de service public. Nous avons pris bonne note des indications qui nous ont &eacute;t&eacute; donn&eacute;es. Nous allons nous y conformer et faire en sorte que cette campagne soit festive et belle&rsquo;&rsquo;, a promis en retour, Claude Sahi, le directeur de campagne adjoint du candidat Alassane Ouattara charg&eacute; de la communication.</p>\r\n<p style=\"text-align: justify;\">&lsquo;&rsquo; Le candidat Ahoua Don Mello est heureux de participer &agrave; cette rencontre. Nous avons re&ccedil;u toutes les informations. L&rsquo;ANP aussi nous a communiqu&eacute; les modalit&eacute;s d&rsquo;acc&egrave;s aux organes officiels de la presse. Nous allons nous conformer &agrave; cela. Nous avons pris bonne note du tirage au sort. Nous ferons tout pour pouvoir respecter ces diff&eacute;rentes exigences&rsquo;&rsquo;, a indiqu&eacute;, &agrave; son tour, Fernand Ahil&eacute;, le directeur de communication du candidat Ahoua Don Mello.</p>\r\n<p style=\"text-align: justify;\">L&rsquo;&eacute;lection du pr&eacute;sident de la R&eacute;publique de C&ocirc;te d&rsquo;Ivoire est pr&eacute;vue le 25 octobre prochain.</p>\r\n<p style=\"text-align: justify;\">Les cinq candidats en lice sont Alassane Ouattara, Simone Gbagbo, Ahoua Don Mello, Henriette Lagou et Jean-Louis-Billon.</p>', 'articles/article-2-1759490345.jpg', '2025-10-03 11:19:05', '2025-10-03 11:19:05', 2),
-(3, 1, 2, 1, 'Présidentielle 2025/ Alassane Ouattara après l\'investiture de son équipe de campagne :  \" nous ne rentrerons pas dans les injures \"', 'Le président Alassane Ouattara a présidé ce jeudi 02 octobre 2025 à Cocody, la cérémonie d\'investiture de l\'équipe de campagne du parti le Rassemblement des houphouëtistes pour la démocratie et la paix (RHDP).', 'presidentielle-2025-alassane-ouattara-apres-linvestiture-de-son-equipe-de-campagne-nous-ne-rentrerons-pas-dans-les-injures', '<p style=\"text-align: justify;\">Les membres de la direction nationale de campagne du pr&eacute;sident ivoirien Alassane Ouattara, candidat du parti au pouvoir ( RHDP) &agrave; la prochaine &eacute;lection pr&eacute;sidentielle en C&ocirc;te d\'Ivoire, ont &eacute;t&eacute; investis le jeudi 02 septembre 2025 au Sofitel H&ocirc;tel Ivoire d&rsquo;Abidjan au cours d\'une c&eacute;r&eacute;monie festive.&nbsp;</p>\r\n<p style=\"text-align: justify;\">&nbsp;</p>\r\n<p style=\"text-align: justify;\">Cette c&eacute;r&eacute;monie d\'investiture pr&eacute;sid&eacute;e par le pr&eacute;sident-candidat lui-m&ecirc;me, a enregistr&eacute; la pr&eacute;sence de la haute&nbsp;direction du RHDP et d\'une foule de partisans du parti pr&eacute;sidentiel ivoirien.&nbsp;</p>\r\n<p style=\"text-align: justify;\">&nbsp;</p>\r\n<p style=\"text-align: justify;\">A cette occasion, le candidat Alassane Ouattara qui a d&eacute;nonc&eacute;&nbsp;\" des injures et la haine \" pr&eacute;f&eacute;r&eacute;es par certains acteurs politiques, a demand&eacute; &agrave; son &eacute;quipe de campagne de \" ne pas rentrer dans les injures \" pendant la campagne &eacute;lectorale.&nbsp;</p>\r\n<p style=\"text-align: justify;\">&nbsp;</p>\r\n<p style=\"text-align: justify;\">\" Nous ne rentrerons pas dans les injures. On entend les injures et la haine prof&eacute;r&eacute;es, mais n\'en tenez pas compte. Nous pr&eacute;senterons aux ivoiriens notre projet. Nous d&eacute;fendrons ensemble notre le bilan de notre gouvernance\", a dit M. Ouattara au personnel politique du RHDP et &agrave;&nbsp;ses militants.&nbsp;</p>\r\n<p style=\"text-align: justify;\">&nbsp;</p>\r\n<p style=\"text-align: justify;\">De l\'avis du pr&eacute;sident sortant, son bilan &agrave; la t&ecirc;te de la C&ocirc;te d&rsquo;Ivoire \" est inattaquable \".</p>\r\n<p style=\"text-align: justify;\">&nbsp;</p>\r\n<p style=\"text-align: justify;\">\" Notre bilan est inattaquable. Le RHDP doit &ecirc;tre le socle d\'une C&ocirc;te d\'Ivoire stable. Je voudrais compter sur vous pour une campagne sereine et une victoire &eacute;clatante d&egrave;s le premier tour\", a dit le pr&eacute;sident-candidat &agrave; \" ses Hommes \".</p>\r\n<p style=\"text-align: justify;\">&nbsp;</p>\r\n<p style=\"text-align: justify;\">Poursuivant, M. Ouattara a exhort&eacute; ses militants &agrave;&nbsp;participer massivement au scrutin pr&eacute;sidentiel du 25 octobre prochain estimant que \" c\'est en cela que vous montrerez que le RHDP est un grand parti\".</p>\r\n<p style=\"text-align: justify;\">&nbsp;</p>\r\n<p style=\"text-align: justify;\">Dans la foul&eacute;e, le candidat du RHDP a indiqu&eacute; que sa candidature &agrave; l\'&eacute;lection pr&eacute;sidentielle est celle des femmes et des jeunes.&nbsp;</p>\r\n<p style=\"text-align: justify;\">&nbsp;</p>\r\n<p style=\"text-align: justify;\">\" J\'ouvre ma campagne le samedi ( 11 octobre 2025) &agrave;&nbsp;Daloa \", a annonc&eacute; M. Ouattara soulignant que \" le quinquennat qui vient est celui de la transmission g&eacute;n&eacute;rationelle\".</p>\r\n<p style=\"text-align: justify;\">&nbsp;</p>\r\n<p style=\"text-align: justify;\">Dans le m&ecirc;me &eacute;lan, le Premier ministre Robert Beugr&eacute; Mamb&eacute;, par ailleurs, directeur national de campagne charg&eacute; des structures techniques, a lui-aussi appel&eacute; les militants du parti au pouvoir &agrave; une campagne &eacute;lectorale apais&eacute;e.&nbsp;</p>\r\n<p style=\"text-align: justify;\">&nbsp;</p>\r\n<p style=\"text-align: justify;\">\" 2025 sera l\'ann&eacute;e de la consolidation de nos acquis.&nbsp;Nous resterons concentr&eacute;s sur notre objectif. Notre but est de remporter la pr&eacute;sidentielle du 25 octobre prochain d&egrave;s le 1er tour \", a fait savoir M. Mamb&eacute;.&nbsp;</p>\r\n<p style=\"text-align: justify;\">&nbsp;</p>\r\n<p style=\"text-align: justify;\">Avant lui, Gilbert Kafana Kon&eacute;, le pr&eacute;sident du directoire du RHDP, par ailleurs directeur national de campagne charg&eacute; de la coordination g&eacute;n&eacute;rale de la campagne, a affirm&eacute; que la candidature de M. Ouattara est celle de l\'esp&eacute;rance partag&eacute;e \".</p>\r\n<p style=\"text-align: justify;\">&nbsp;</p>\r\n<p style=\"text-align: justify;\">\" Tout le parti constitue un rempart autour de vous. Soyez tranquille et toujours serein comme vous &ecirc;tes. Le peuple ivoirien est fier de vous. L\'histoire reconna&icirc;tra votre don de soi \", a dit M. Kafana au candidat du RHDP.&nbsp;</p>\r\n<p style=\"text-align: justify;\">&nbsp;</p>\r\n<p style=\"text-align: justify;\">\" Nous sommes comme toujours &agrave; l\'&eacute;coute de toutes les recommandations que vous voudrez nous adresser. La direction nationale de campagne est en ordre de bataille. Elle est pr&ecirc;te &agrave; d&eacute;fendre votre candidature \", a promis M. Kafana au candidat Alassane Ouattara.&nbsp;</p>\r\n<p style=\"text-align: justify;\">&nbsp;</p>\r\n<p style=\"text-align: justify;\">L\'&eacute;lection pr&eacute;sidentielle ivoirienne est pr&eacute;vue le 25 octobre 2025.</p>\r\n<p style=\"text-align: justify;\">Cinq candidatures ont &eacute;t&eacute; retenues par le Conseil constitutionnel.</p>\r\n<p style=\"text-align: justify;\">&nbsp;</p>\r\n<p style=\"text-align: justify;\">Il s\'agit de celles d\'Alassane Ouattara, Simone Ehivet &Eacute;pouse Gbagbo, Ahoua Don Mello, Jean-Louis Billon et Henriette Lagou.&nbsp;</p>\r\n<p style=\"text-align: justify;\">&nbsp;</p>\r\n<p style=\"text-align: justify;\">La campagne &eacute;lectorale pour l\'&eacute;lection du pr&eacute;sident de la R&eacute;publique du 25 octobre 2025 se d&eacute;roulera du 10 au 23 octobre 2025.</p>', 'articles/article-3-1759490451.jpg', '2025-10-03 11:20:51', '2025-10-03 11:20:51', 1);
-
 -- --------------------------------------------------------
 
 --
@@ -196,21 +187,6 @@ CREATE TABLE `article_tags` (
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
---
--- Déchargement des données de la table `article_tags`
---
-
-INSERT INTO `article_tags` (`id`, `article_id`, `tag_article_id`, `created_at`, `updated_at`) VALUES
-(1, 1, 1, NULL, NULL),
-(2, 1, 2, NULL, NULL),
-(3, 1, 3, NULL, NULL),
-(4, 2, 1, NULL, NULL),
-(5, 2, 2, NULL, NULL),
-(6, 2, 3, NULL, NULL),
-(7, 3, 1, NULL, NULL),
-(8, 3, 2, NULL, NULL),
-(9, 3, 3, NULL, NULL);
-
 -- --------------------------------------------------------
 
 --
@@ -224,14 +200,6 @@ CREATE TABLE `categorie_articles` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
---
--- Déchargement des données de la table `categorie_articles`
---
-
-INSERT INTO `categorie_articles` (`id`, `libelle`, `description`, `created_at`, `updated_at`) VALUES
-(1, 'societe', NULL, '2025-10-03 11:01:16', '2025-10-03 11:01:16'),
-(2, 'politique', NULL, '2025-10-03 11:19:05', '2025-10-03 11:19:05');
 
 -- --------------------------------------------------------
 
@@ -252,15 +220,17 @@ CREATE TABLE `categorie_media` (
 --
 
 INSERT INTO `categorie_media` (`id`, `libelle`, `description`, `created_at`, `updated_at`) VALUES
-(1, 'podcast', NULL, '2025-10-03 11:06:59', '2025-10-03 11:06:59'),
-(2, 'talk-show', NULL, '2025-10-03 11:07:38', '2025-10-03 11:07:38'),
-(3, 'music', NULL, '2025-10-03 11:08:15', '2025-10-03 11:08:15'),
-(4, 'culture', NULL, '2025-10-03 11:08:54', '2025-10-03 11:08:54'),
-(5, 'interview', NULL, '2025-10-03 11:09:26', '2025-10-03 11:09:26'),
-(6, 'actualite', NULL, '2025-10-03 11:10:33', '2025-10-03 11:10:33'),
-(7, 'technologie', NULL, '2025-10-03 11:13:30', '2025-10-03 11:13:30'),
-(8, 'politique', NULL, '2025-10-03 11:14:09', '2025-10-03 11:14:09'),
-(9, 'sport', NULL, '2025-10-03 16:44:19', '2025-10-03 16:44:19');
+(1, 'politique', NULL, '2025-10-04 20:04:21', '2025-10-04 20:04:21'),
+(2, 'culture', NULL, '2025-10-04 20:47:01', '2025-10-04 20:47:01'),
+(3, 'music', NULL, '2025-10-04 21:00:08', '2025-10-04 21:00:08'),
+(4, 'comedy', NULL, '2025-10-04 22:21:27', '2025-10-04 22:21:27'),
+(5, 'podcast', NULL, '2025-10-04 22:24:43', '2025-10-04 22:24:43'),
+(6, 'talk-show', NULL, '2025-10-04 23:09:59', '2025-10-04 23:09:59'),
+(7, 'interview', NULL, '2025-10-04 23:18:21', '2025-10-04 23:18:21'),
+(8, 'actualite', NULL, '2025-10-04 23:20:09', '2025-10-04 23:20:09'),
+(9, 'international', NULL, '2025-10-04 23:21:23', '2025-10-04 23:21:23'),
+(10, 'societe', NULL, '2025-10-04 23:22:39', '2025-10-04 23:22:39'),
+(11, 'sport', NULL, '2025-10-04 23:25:29', '2025-10-04 23:25:29');
 
 -- --------------------------------------------------------
 
@@ -274,13 +244,6 @@ CREATE TABLE `clients` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
---
--- Déchargement des données de la table `clients`
---
-
-INSERT INTO `clients` (`id`, `user_id`, `created_at`, `updated_at`) VALUES
-(1, 2, '2025-10-03 11:01:58', '2025-10-03 11:01:58');
 
 -- --------------------------------------------------------
 
@@ -313,13 +276,6 @@ CREATE TABLE `contact_messages` (
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
---
--- Déchargement des données de la table `contact_messages`
---
-
-INSERT INTO `contact_messages` (`id`, `nom`, `email`, `sujet`, `message`, `created_at`, `updated_at`) VALUES
-(1, 'gilbert', 'gilberkouame@gmail.com', 'demande d\'infos', 'hello', '2025-10-03 17:34:59', '2025-10-03 17:34:59');
-
 -- --------------------------------------------------------
 
 --
@@ -335,13 +291,6 @@ CREATE TABLE `contributions` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
---
--- Déchargement des données de la table `contributions`
---
-
-INSERT INTO `contributions` (`id`, `nom`, `sujet`, `description`, `media_paths`, `created_at`, `updated_at`) VALUES
-(1, 'toure topogo', 'distraction', 'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum', '[\"contributions\\/contribution-1.jpg\"]', '2025-10-03 11:16:46', '2025-10-03 11:16:46');
 
 -- --------------------------------------------------------
 
@@ -401,7 +350,7 @@ CREATE TABLE `employes` (
 --
 
 INSERT INTO `employes` (`id`, `user_id`, `statut`, `created_at`, `updated_at`) VALUES
-(1, 1, 'actif', '2025-10-03 10:58:56', '2025-10-03 10:58:56');
+(1, 1, 'actif', '2025-10-04 20:02:47', '2025-10-04 20:02:47');
 
 -- --------------------------------------------------------
 
@@ -454,8 +403,7 @@ CREATE TABLE `genres` (
 --
 
 INSERT INTO `genres` (`id`, `libelle`, `created_at`, `updated_at`) VALUES
-(1, 'admin', '2025-10-03 10:58:56', '2025-10-03 10:58:56'),
-(2, 'homme', '2025-10-03 11:01:58', '2025-10-03 11:01:58');
+(1, 'admin', '2025-10-04 20:02:47', '2025-10-04 20:02:47');
 
 -- --------------------------------------------------------
 
@@ -491,8 +439,7 @@ CREATE TABLE `localites` (
 --
 
 INSERT INTO `localites` (`id`, `libelle`, `created_at`, `updated_at`) VALUES
-(1, 'abidjan', '2025-10-03 10:58:56', '2025-10-03 10:58:56'),
-(2, 'cocody', '2025-10-03 11:01:58', '2025-10-03 11:01:58');
+(1, 'abidjan', '2025-10-04 20:02:47', '2025-10-04 20:02:47');
 
 -- --------------------------------------------------------
 
@@ -520,10 +467,18 @@ CREATE TABLE `media` (
 --
 
 INSERT INTO `media` (`id`, `type_media_id`, `statut_media_id`, `categorie_media_id`, `employe_id`, `titre`, `subtitle`, `slug`, `description`, `url`, `created_at`, `updated_at`) VALUES
-(12, 1, 1, 3, 1, 'mon titre', 'mon sous titre', 'mon-titre', '<p>mon contenu</p>', 'audios/audio-12-1759511303.mp3', '2025-10-03 17:08:23', '2025-10-03 17:08:23'),
-(13, 2, 1, 6, 1, 'ma video', 'mon sous titre', 'ma-video', '<p>mon contenu media</p>', 'videos/video-1759511368.mp4', '2025-10-03 17:09:28', '2025-10-03 17:09:28'),
-(14, 1, 1, 2, 1, 'mon audio 2', 'mon sous titre 2', 'mon-audio-2', '<p>ma description</p>', 'audios/audio-14-1759513721.mp3', '2025-10-03 17:48:41', '2025-10-03 17:48:41'),
-(15, 2, 1, 9, 1, 'ma vidéo 2', 'mon sous titre 2', 'ma-video-2', '<p>mon contenu 2</p>', 'videos/video-1759513755.mp4', '2025-10-03 17:49:15', '2025-10-03 17:49:15');
+(1, 1, 1, 1, 1, 'Trump réélu : ce qui va changer | Une leçon de géopolitique | ARTE', 'La future administration de Donald Trump se dessine déjà aux Etats-Unis, dix jours après l\'élection présidentielle et la victoire du candidat républicain dans la course à la Maison Blanche', 'trump-reelu-ce-qui-va-changer-une-lecon-de-geopolitique-arte', '<div id=\"expanded\" class=\"style-scope ytd-text-inline-expander\" style=\"text-align: justify;\">La future administration de Donald Trump se dessine d&eacute;j&agrave; aux Etats-Unis, dix jours apr&egrave;s l\'&eacute;lection pr&eacute;sidentielle et la victoire du candidat r&eacute;publicain dans la course &agrave; la Maison Blanche. Que peut-on attendre de Trump ? Pour en parler, &Eacute;milie Aubry a re&ccedil;u Alexandra de Hoop Scheffer, la pr&eacute;sidente du groupe de r&eacute;flexion German Marshall Fund.</div>\r\n<div id=\"snippet\" class=\"style-scope ytd-text-inline-expander\"></div>\r\n<div class=\"style-scope ytd-watch-metadata\">\r\n<div id=\"video-summary\" class=\"style-scope ytd-structured-description-content-renderer\"></div>\r\n<div id=\"merch-shelf\" class=\"style-scope ytd-structured-description-content-renderer\"></div>\r\n<div id=\"items\" class=\"style-scope ytd-structured-description-content-renderer\">\r\n<div id=\"header\" class=\"style-scope ytd-video-description-transcript-section-renderer\"></div>\r\n</div>\r\n</div>', 'https://www.youtube.com/watch?v=inEu_Jjb8kE', '2025-10-04 20:04:21', '2025-10-04 20:23:56'),
+(2, 2, 1, 3, 1, 'L’Inquisition', 'Épisode 5/5', 'linquisition', '<p><a class=\"svelte-1t7i9vq\" href=\"https://www.radiofrance.fr/franceinter/podcasts/serie-les-cathares-vrais-heretiques-ou-invention-de-l-eglise\" data-testid=\"link\">&laquo; Les cathares&nbsp;: vrais h&eacute;r&eacute;tiques ou invention de l&rsquo;&Eacute;glise&nbsp;? &raquo;</a></p>', 'https://embed.radiofrance.fr/franceinter/diffusion/e32c4536-8450-4c14-8f22-19ce3e5d142f', '2025-10-04 20:47:01', '2025-10-04 21:05:04'),
+(3, 2, 1, 5, 1, 'LEGEND', 'Célébrité ou anonyme, LEGEND donne la parole à tous ceux qui ont des parcours de vie extraordinaires à partager.', 'legend', '<p>Rendez-vous toutes les semaines pour d&eacute;couvrir 4 nouvelles interviews en podcast.</p>\r\n<p>&nbsp;</p>\r\n<p>Pour toutes demandes de partenariats :&nbsp;legend@influxcrew.com</p>\r\n<p>&nbsp;</p>\r\n<p>Retrouvez-nous sur tous les r&eacute;seaux LEGEND !</p>', 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3', '2025-10-04 22:21:27', '2025-10-04 22:26:23'),
+(4, 2, 1, 6, 1, 'Lorem Ipsum is simply dummy text of the printing and typesetting industry.', 'Célébrité ou anonyme, LEGEND donne la parole à tous ceux qui ont des parcours de vie extraordinaires à partager.', 'lorem-ipsum-is-simply-dummy-text-of-the-printing-and-typesetting-industry', '<p><strong>Lorem Ipsum</strong> is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</p>', 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3', '2025-10-04 23:03:23', '2025-10-04 23:34:58'),
+(5, 2, 1, 3, 1, 'Lorem Ipsum', 'Célébrité ou anonyme, LEGEND donne la parole à tous ceux qui ont des parcours de vie extraordinaires à partager.', 'lorem-ipsum', '<p style=\"text-align: justify;\">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</p>', 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3', '2025-10-04 23:14:21', '2025-10-04 23:15:57'),
+(7, 2, 1, 7, 1, 'Lorem Ipsum3', 'Célébrité ou anonyme, LEGEND donne la parole à tous ceux qui ont des parcours de vie extraordinaires à partager.', 'lorem-ipsum3', '<div>\r\n<p style=\"text-align: justify;\">industry. Lorem Ipsum has been the industry\'s standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</p>\r\n</div>\r\n<div style=\"text-align: justify;\">\r\n<h2>Why do we use it?</h2>\r\n<p>It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using \'Content here, content here\', making it look like readable English. Many desktop publishing packages and web page editors now use Lorem Ipsum as their default model text, and a search for \'lorem ipsum\' will uncover many web sites still in their infancy. Various versions have evolved over the years, sometimes by accident, sometimes on purpose (injected humour and the like).</p>\r\n</div>\r\n<p style=\"text-align: justify;\">&nbsp;</p>\r\n<div style=\"text-align: justify;\">\r\n<h2>Where does it come from?</h2>\r\n<p>Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, making it over 2000 years old. Richard McClintock, a Latin professor at Hampden-Sydney College in Virginia, looked up one of the more obscure Latin words, consectetur, from a Lorem Ipsum passage, and going through the cites of the word in classical literature, discovered the undoubtable source. Lorem Ipsum comes from sections 1.10.32 and 1.10.33 of \"de Finibus Bonorum et Malorum\" (The Extremes of Good and Evil) by Cicero, written in 45 BC. This book is a treatise on the theory of ethics, very popular during the Renaissance. The first line of Lorem Ipsum, \"Lorem ipsum dolor sit amet..\", comes from a line in section 1.10.32.</p>\r\n<p>The standard chunk of Lorem Ipsum used since the 1500s is reproduced below for those interested. Sections 1.10.32 and 1.10.33 from \"de Finibus Bonorum et Malorum\" by Cicero are also reproduced in their exact original form, accompanied by English versions from the 1914 translation by H. Rackham.</p>\r\n</div>\r\n<div>\r\n<h2 style=\"text-align: justify;\">Where can I get some?</h2>\r\n<p style=\"text-align: justify;\">There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don\'t look even slightly believable. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn\'t anything embarrassing hidden in the middle of text. All the Lorem Ipsum generators on the Internet tend to repeat predefined chunks as necessary, making this the first true generator on the Internet. It uses a dictionary of over 200 Latin words, combined with a handful of model sentence structures, to generate Lorem Ipsum which looks reasonable. The generated Lorem Ipsum is therefore always free from repetition, injected humour, or non-characteristic words etc.</p>\r\n<form action=\"https://www.lipsum.com/feed/html\" method=\"post\"></form></div>', 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3', '2025-10-04 23:18:37', '2025-10-04 23:18:37'),
+(8, 1, 1, 8, 1, 'La Russie, contrainte d\'augmenter la TVA pour financer sa guerre - reportage #cdanslair 02.10.2025', 'La Russie, contrainte d\'augmenter la TVA pour financer sa guerre - reportage #cdanslair 02.10.2025', 'la-russie-contrainte-daugmenter-la-tva-pour-financer-sa-guerre-reportage-cdanslair-02102025', '<p>\"La Russie est un tigre de papier\". Voil&agrave; ce qu\'a d&eacute;clar&eacute; Donald Trump. &Ccedil;a a irrit&eacute; le Kremlin, et pourtant cette phrase illustre assez bien les difficult&eacute;s de Moscou sur le terrain &eacute;conomique. La Russie, fragilis&eacute;e par les sanctions, est d&eacute;sormais contrainte d\'augmenter la TVA pour continuer de financer sa guerre. Sujet de L&eacute;a Demirdjian et Beno&icirc;t Th&eacute;baud.</p>', 'https://www.youtube.com/watch?v=nXAZcutTz0M', '2025-10-04 23:20:09', '2025-10-04 23:20:09'),
+(9, 1, 1, 9, 1, 'Drones : l\'Europe panique, Poutine en rigole !｜LCI', 'Drones : l\'Europe panique, Poutine en rigole !｜LCI', 'drones-leurope-panique-poutine-en-rigole-lci', '<p>Alors que des drones ont survol&eacute; plusieurs pays europ&eacute;ens ces derniers jours, Vladimir Poutine r&eacute;agit... et en rigole ! D&eacute;cryptage en plateau avec nos experts.</p>', 'https://www.youtube.com/watch?v=eU4sVY9g9iw', '2025-10-04 23:21:23', '2025-10-04 23:21:23'),
+(10, 1, 1, 10, 1, 'Didi B - BATMAN : La nuit du 13 (Official Music Video)', 'Didi B - BATMAN : La nuit du 13 (Official Music Video)', 'didi-b-batman-la-nuit-du-13-official-music-video', '<p>Director: David Nonos DOP: Mr Dyreck Executive Producer: Repat Agency Production Manager/AD: Fozie world Cam Operator: Wemmzy 1st AC: Temitope Cam Technician: Tayo Gaffer: Valour Asst Gaffer: Tosin Grip: Kelvin okeke Logistics: Mr Samson Set Photographer : EDWIN Title : NMAGS Editor / Color : David Nonos Prod by Shado Chris Location Manager: Fozie world Equipment supply: Nexthought production</p>', 'https://www.youtube.com/watch?v=c25xChh56OQ&list=RDEMPbvcbVGibiNkWU-W0kAt3g&start_radio=1', '2025-10-04 23:22:39', '2025-10-04 23:22:39'),
+(11, 1, 1, 8, 1, 'Le 64\' - L\'actualité internationale du jeudi 2 octobre 2025 - TV5MONDE', 'Le 64\' - L\'actualité internationale du jeudi 2 octobre 2025 - TV5MONDE', 'le-64-lactualite-internationale-du-jeudi-2-octobre-2025-tv5monde', '<p>Retrouvez l\'actualit&eacute; internationale de ce jeudi 2 octobre 2025 sur TV5MONDE</p>', 'https://www.youtube.com/watch?v=-rADZ-ffAe8', '2025-10-04 23:24:36', '2025-10-04 23:24:36'),
+(12, 1, 1, 11, 1, 'Un Paris remanié suffit pour éteindre le Barça - LDC 2025/2026 (J2)', 'Un Paris remanié suffit pour éteindre le Barça - LDC 2025/2026 (J2)', 'un-paris-remanie-suffit-pour-eteindre-le-barca-ldc-20252026-j2', '<p>La Ligue des champions se vit sur les cha&icirc;nes CANAL+ SPORT ⚽ 🔔 Abonnez-vous pour suivre toute l&rsquo;actu sport de CANAL+ !</p>', 'https://www.youtube.com/watch?v=sGrnfKt8P_g', '2025-10-04 23:25:29', '2025-10-04 23:25:29'),
+(13, 1, 1, 1, 1, 'Côte d\'Ivoire : des manifestations interdites avant la présidentielle', 'Côte d\'Ivoire : des manifestations interdites avant la présidentielle', 'cote-divoire-des-manifestations-interdites-avant-la-presidentielle', '<p>C&ocirc;te d\'Ivoire : interdiction des manifestations avant la pr&eacute;sidentielle En C&ocirc;te d\'Ivoire, la tension monte &agrave; l\'approche de la pr&eacute;sidentielle du 25 octobre. Le Conseil national de s&eacute;curit&eacute; a annonc&eacute;, ce jeudi 2 octobre, l\'interdiction de toute manifestation contre l\'exclusion de candidats de l\'opposition.</p>', 'https://www.youtube.com/watch?v=0a88wkn-Pkw', '2025-10-04 23:27:15', '2025-10-04 23:27:15');
 
 -- --------------------------------------------------------
 
@@ -560,18 +515,46 @@ CREATE TABLE `media_tags` (
 --
 
 INSERT INTO `media_tags` (`id`, `media_id`, `tag_media_id`, `created_at`, `updated_at`) VALUES
-(35, 12, 1, NULL, NULL),
-(36, 12, 3, NULL, NULL),
-(37, 12, 2, NULL, NULL),
-(38, 13, 1, NULL, NULL),
-(39, 13, 4, NULL, NULL),
-(40, 13, 2, NULL, NULL),
-(41, 14, 1, NULL, NULL),
-(42, 14, 3, NULL, NULL),
-(43, 14, 2, NULL, NULL),
-(44, 15, 1, NULL, NULL),
-(45, 15, 4, NULL, NULL),
-(46, 15, 2, NULL, NULL);
+(1, 1, 1, NULL, NULL),
+(2, 1, 2, NULL, NULL),
+(3, 1, 3, NULL, NULL),
+(4, 2, 1, NULL, NULL),
+(5, 2, 4, NULL, NULL),
+(6, 2, 3, NULL, NULL),
+(7, 3, 1, NULL, NULL),
+(8, 3, 3, NULL, NULL),
+(9, 3, 4, NULL, NULL),
+(10, 4, 1, NULL, NULL),
+(11, 4, 3, NULL, NULL),
+(12, 4, 4, NULL, NULL),
+(13, 5, 1, NULL, NULL),
+(14, 5, 3, NULL, NULL),
+(15, 5, 4, NULL, NULL),
+(16, 7, 1, NULL, NULL),
+(17, 7, 3, NULL, NULL),
+(18, 7, 4, NULL, NULL),
+(19, 8, 1, NULL, NULL),
+(20, 8, 2, NULL, NULL),
+(21, 8, 3, NULL, NULL),
+(22, 9, 1, NULL, NULL),
+(23, 9, 2, NULL, NULL),
+(24, 9, 3, NULL, NULL),
+(25, 10, 1, NULL, NULL),
+(26, 10, 4, NULL, NULL),
+(27, 10, 3, NULL, NULL),
+(28, 10, 5, NULL, NULL),
+(29, 11, 1, NULL, NULL),
+(30, 11, 4, NULL, NULL),
+(31, 11, 3, NULL, NULL),
+(32, 11, 2, NULL, NULL),
+(33, 12, 1, NULL, NULL),
+(34, 12, 4, NULL, NULL),
+(35, 12, 3, NULL, NULL),
+(36, 12, 6, NULL, NULL),
+(37, 13, 1, NULL, NULL),
+(38, 13, 4, NULL, NULL),
+(39, 13, 3, NULL, NULL),
+(40, 13, 2, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -780,13 +763,6 @@ CREATE TABLE `sondages` (
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
---
--- Déchargement des données de la table `sondages`
---
-
-INSERT INTO `sondages` (`id`, `employe_id`, `titre`, `description`, `option1`, `option2`, `option3`, `option4`, `date_debut`, `date_fin`, `actif`, `created_at`, `updated_at`) VALUES
-(1, 1, 'élection présidentielle', '<p>A l&rsquo;approche de la pr&eacute;sidentielle, le Procureur de la R&eacute;publique se montre plus mena&ccedil;ant quant aux d&eacute;rives sur les r&eacute;seaux sociaux. Qu&rsquo;en pensez-vous ?</p>', 'D\'ACCORD', 'PAS D\'ACCORD', 'SANS AVIS', NULL, '2025-10-03 11:02:00', '2025-10-10 11:02:00', 1, '2025-10-03 11:02:52', '2025-10-03 11:02:52');
-
 -- --------------------------------------------------------
 
 --
@@ -803,13 +779,6 @@ CREATE TABLE `sondage_utilisateurs` (
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
---
--- Déchargement des données de la table `sondage_utilisateurs`
---
-
-INSERT INTO `sondage_utilisateurs` (`id`, `client_id`, `sondage_id`, `option_choisie`, `commentaire`, `created_at`, `updated_at`) VALUES
-(1, 1, 1, 'SANS AVIS', NULL, '2025-10-03 11:03:33', '2025-10-03 11:03:33');
-
 -- --------------------------------------------------------
 
 --
@@ -822,13 +791,6 @@ CREATE TABLE `statut_articles` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
---
--- Déchargement des données de la table `statut_articles`
---
-
-INSERT INTO `statut_articles` (`id`, `libelle`, `created_at`, `updated_at`) VALUES
-(1, 'publie', '2025-10-03 11:01:16', '2025-10-03 11:01:16');
 
 -- --------------------------------------------------------
 
@@ -848,7 +810,7 @@ CREATE TABLE `statut_media` (
 --
 
 INSERT INTO `statut_media` (`id`, `libelle`, `created_at`, `updated_at`) VALUES
-(1, 'publie', '2025-10-03 11:06:59', '2025-10-03 11:06:59');
+(1, 'publie', '2025-10-04 20:04:21', '2025-10-04 20:04:21');
 
 -- --------------------------------------------------------
 
@@ -863,15 +825,6 @@ CREATE TABLE `tags_articles` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
---
--- Déchargement des données de la table `tags_articles`
---
-
-INSERT INTO `tags_articles` (`id`, `libelle`, `description`, `created_at`, `updated_at`) VALUES
-(1, 'actualités', NULL, '2025-10-03 11:01:16', '2025-10-03 11:01:16'),
-(2, 'société', NULL, '2025-10-03 11:01:16', '2025-10-03 11:01:16'),
-(3, 'politique', NULL, '2025-10-03 11:01:16', '2025-10-03 11:01:16');
 
 -- --------------------------------------------------------
 
@@ -891,11 +844,12 @@ CREATE TABLE `tags_media` (
 --
 
 INSERT INTO `tags_media` (`id`, `libelle`, `created_at`, `updated_at`) VALUES
-(1, 'actualités', '2025-10-03 11:06:59', '2025-10-03 11:06:59'),
-(2, 'société', '2025-10-03 11:06:59', '2025-10-03 11:06:59'),
-(3, 'politique', '2025-10-03 11:06:59', '2025-10-03 11:06:59'),
-(4, 'culture', '2025-10-03 16:38:10', '2025-10-03 16:38:10'),
-(5, 'musique', '2025-10-03 16:45:20', '2025-10-03 16:45:20');
+(1, 'actualités', '2025-10-04 20:04:21', '2025-10-04 20:04:21'),
+(2, 'politique', '2025-10-04 20:04:21', '2025-10-04 20:04:21'),
+(3, 'société', '2025-10-04 20:04:21', '2025-10-04 20:04:21'),
+(4, 'culture', '2025-10-04 20:47:01', '2025-10-04 20:47:01'),
+(5, 'musique', '2025-10-04 23:22:39', '2025-10-04 23:22:39'),
+(6, 'sport', '2025-10-04 23:25:29', '2025-10-04 23:25:29');
 
 -- --------------------------------------------------------
 
@@ -929,14 +883,6 @@ CREATE TABLE `type_articles` (
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
---
--- Déchargement des données de la table `type_articles`
---
-
-INSERT INTO `type_articles` (`id`, `libelle`, `created_at`, `updated_at`) VALUES
-(1, 'reportage', '2025-10-03 11:01:16', '2025-10-03 11:01:16'),
-(2, 'tribune', '2025-10-03 11:19:05', '2025-10-03 11:19:05');
-
 -- --------------------------------------------------------
 
 --
@@ -968,8 +914,8 @@ CREATE TABLE `type_media` (
 --
 
 INSERT INTO `type_media` (`id`, `libelle`, `created_at`, `updated_at`) VALUES
-(1, 'audio', '2025-10-03 11:06:59', '2025-10-03 11:06:59'),
-(2, 'videos', '2025-10-03 11:10:33', '2025-10-03 11:10:33');
+(1, 'videos', '2025-10-04 20:04:21', '2025-10-04 20:04:21'),
+(2, 'audio', '2025-10-04 20:47:01', '2025-10-04 20:47:01');
 
 -- --------------------------------------------------------
 
@@ -1016,8 +962,7 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `genre_id`, `localite_id`, `nom`, `prenom`, `email`, `email_verified_at`, `password`, `role`, `date_naissance`, `telephone`, `profession`, `actif`, `derniere_connexion`, `remember_token`, `created_at`, `updated_at`) VALUES
-(1, 1, 1, 'admin', 'super admin', 'admin@haybafm.com', NULL, '$2y$10$u0kltb05WSwF88IAxozth.fd6arCATTOnm/ORu1Cgmeea59fbSY2G', 'admin', '2000-01-01', '0101010101', 'administrateur principale', 1, NULL, NULL, '2025-10-03 10:58:56', '2025-10-03 10:58:56'),
-(2, 2, 2, 'sounan', 'sylvestre', 'sylvestresounan34@gmail.com', NULL, '$2y$10$ZRcrWO3zjBerVTe84qUsj.K9mGmeAyXifvhxciTsGtaMZ6Bye7Nh6', 'user', '2005-12-31', '+2250101001001', 'developpeur', 1, NULL, NULL, '2025-10-03 11:01:58', '2025-10-03 11:01:58');
+(1, 1, 1, 'admin', 'super admin', 'admin@haybafm.com', NULL, '$2y$10$yN2FWhvDoo/pyf5ZRatOROjh5NiyRyMD6CGsmfJlCiiD7Xsc0cOuq', 'admin', '2000-01-01', '0101010101', 'administrateur principale', 1, NULL, NULL, '2025-10-04 20:02:47', '2025-10-04 20:02:47');
 
 -- --------------------------------------------------------
 
@@ -1043,22 +988,16 @@ CREATE TABLE `youtube_videos` (
 --
 
 INSERT INTO `youtube_videos` (`id`, `youtube_id`, `title`, `description`, `thumbnail_url`, `channel_name`, `duration`, `published_at`, `created_at`, `updated_at`) VALUES
-(1, '5TySejqXMkY', 'African Women Leaders Network, Mise en place du Chapitre Comores, Intervention de Mme Diop au Gala', NULL, 'https://i.ytimg.com/vi/5TySejqXMkY/mqdefault.jpg', 'HaYbaJumla', NULL, '2024-11-25 08:54:50', '2025-10-03 11:01:24', '2025-10-03 11:03:15'),
-(2, 'gA0CM7VQ7Qo', 'Andrianoely Serena Harisoa à l&#39;African Miss Of the World 2024 au Gabon', NULL, 'https://i.ytimg.com/vi/gA0CM7VQ7Qo/mqdefault.jpg', 'HaYbaJumla', NULL, '2024-11-25 07:52:54', '2025-10-03 11:01:24', '2025-10-03 11:03:15'),
-(3, 'jhe4Y_1SaR8', 'NKWADZITSO', NULL, 'https://i.ytimg.com/vi/jhe4Y_1SaR8/mqdefault.jpg', 'HaYbaJumla', NULL, '2024-06-21 14:18:01', '2025-10-03 11:01:24', '2025-10-03 11:03:15'),
-(4, '80YGc_7RQjc', 'NKWADZITSO : Un dialogue national, oui pour toutes les composantes de la nation et non des candidats', NULL, 'https://i.ytimg.com/vi/80YGc_7RQjc/mqdefault.jpg', 'HaYbaJumla', NULL, '2024-06-19 13:12:35', '2025-10-03 11:01:24', '2025-10-03 11:03:15'),
-(5, 'NkpDqvqiXhw', 'Littérature avec le Club de Lecture de la Bibliothèque Inanga de Djongwe', NULL, 'https://i.ytimg.com/vi/NkpDqvqiXhw/mqdefault.jpg', 'HaYbaJumla', NULL, '2024-06-19 12:55:56', '2025-10-03 11:01:24', '2025-10-03 11:03:15'),
-(6, 'GBfk6o7B1Zk', 'Hari Embepvo yo uhulwa ha mbere na nkame ya dhahabu ? Epvanu kpvwana dhambi itso la siasa ?', NULL, 'https://i.ytimg.com/vi/GBfk6o7B1Zk/mqdefault.jpg', 'HaYbaJumla', NULL, '2024-04-02 09:03:03', '2025-10-03 11:01:24', '2025-10-03 11:03:15'),
-(7, 'bYUwOHd6UAU', 'NKWADZITSO : Wafu Puhu ? Ezahe ze avio esirikali ngwambao ?', NULL, 'https://i.ytimg.com/vi/bYUwOHd6UAU/mqdefault.jpg', 'HaYbaJumla', NULL, '2024-03-29 18:50:55', '2025-10-03 11:01:24', '2025-10-03 11:03:15'),
-(8, 'f8toRAEtPdg', 'Violences au Mois de Ramadan, des violences nées  de conflits politiques, foncières, sportives, ....', NULL, 'https://i.ytimg.com/vi/f8toRAEtPdg/mqdefault.jpg', 'HaYbaJumla', NULL, '2024-03-28 12:13:45', '2025-10-03 11:01:24', '2025-10-03 11:03:15'),
-(9, 'i2yGhcf1j7M', 'SENEGAL : Quelles leçons pour les opposants Comoriens qui veulent le changement ?', NULL, 'https://i.ytimg.com/vi/i2yGhcf1j7M/mqdefault.jpg', 'HaYbaJumla', NULL, '2024-03-26 13:04:57', '2025-10-03 11:01:24', '2025-10-03 11:03:15'),
-(10, 'oZyyQvflgXE', 'Nkwadzitso', NULL, 'https://i.ytimg.com/vi/oZyyQvflgXE/mqdefault.jpg', 'HaYbaJumla', NULL, '2024-03-26 11:19:24', '2025-10-03 11:01:24', '2025-10-03 11:03:15'),
-(11, 'dfhZFB6xmkE', 'Affrontement  entre  Zelensky et Trump à la Maison Blanche,  Quelles Leçons  pour le Monde?', NULL, 'https://i.ytimg.com/vi/dfhZFB6xmkE/mqdefault.jpg', 'HaYbaJumla', NULL, '2025-03-01 15:23:36', '2025-10-03 11:37:00', '2025-10-03 11:37:00'),
-(12, 'V4--DA6D5oE', 'Danse du Tari à Mvuni - Ngazidja (Comores)', NULL, 'https://i.ytimg.com/vi/V4--DA6D5oE/mqdefault.jpg', 'HaYbaJumla', NULL, '2024-06-23 04:36:48', '2025-10-03 11:37:00', '2025-10-03 11:37:00'),
-(13, 'aw6XxBQkLok', 'NKWADZITSO : La Loi des Quartiers, La Passivité de l&#39;Etat', NULL, 'https://i.ytimg.com/vi/aw6XxBQkLok/mqdefault.jpg', 'HaYbaJumla', NULL, '2024-06-22 12:33:21', '2025-10-03 11:37:00', '2025-10-03 11:37:00'),
-(14, 'pYl93NuqBfs', 'NKWADZITSO du Jour', NULL, 'https://i.ytimg.com/vi/pYl93NuqBfs/mqdefault.jpg', 'HaYbaJumla', NULL, '2024-06-20 14:05:18', '2025-10-03 11:37:00', '2025-10-03 11:37:00'),
-(15, 'fBAEiJrfXuI', 'Fermeture du Magasin Energy +, le fait  d&#39;une administrations incompétentes et Corrompues!', NULL, 'https://i.ytimg.com/vi/fBAEiJrfXuI/mqdefault.jpg', 'HaYbaJumla', NULL, '2024-03-25 12:45:00', '2025-10-03 15:36:31', '2025-10-03 15:36:31'),
-(16, 'rTVxjXO-9PU', 'Journée Mondiale de la santé bucco-dentaire,', NULL, 'https://i.ytimg.com/vi/rTVxjXO-9PU/mqdefault.jpg', 'HaYbaJumla', NULL, '2024-03-22 09:50:10', '2025-10-03 15:36:31', '2025-10-03 15:36:31');
+(1, '5TySejqXMkY', 'African Women Leaders Network, Mise en place du Chapitre Comores, Intervention de Mme Diop au Gala', NULL, 'https://i.ytimg.com/vi/5TySejqXMkY/mqdefault.jpg', 'HaYbaJumla', NULL, '2024-11-25 08:54:50', '2025-10-04 20:02:51', '2025-10-04 23:54:31'),
+(2, 'gA0CM7VQ7Qo', 'Andrianoely Serena Harisoa à l&#39;African Miss Of the World 2024 au Gabon', NULL, 'https://i.ytimg.com/vi/gA0CM7VQ7Qo/mqdefault.jpg', 'HaYbaJumla', NULL, '2024-11-25 07:52:54', '2025-10-04 20:02:51', '2025-10-04 23:54:31'),
+(3, 'jhe4Y_1SaR8', 'NKWADZITSO', NULL, 'https://i.ytimg.com/vi/jhe4Y_1SaR8/mqdefault.jpg', 'HaYbaJumla', NULL, '2024-06-21 14:18:01', '2025-10-04 20:02:51', '2025-10-04 23:54:31'),
+(4, '80YGc_7RQjc', 'NKWADZITSO : Un dialogue national, oui pour toutes les composantes de la nation et non des candidats', NULL, 'https://i.ytimg.com/vi/80YGc_7RQjc/mqdefault.jpg', 'HaYbaJumla', NULL, '2024-06-19 13:12:35', '2025-10-04 20:02:51', '2025-10-04 23:54:32'),
+(5, 'NkpDqvqiXhw', 'Littérature avec le Club de Lecture de la Bibliothèque Inanga de Djongwe', NULL, 'https://i.ytimg.com/vi/NkpDqvqiXhw/mqdefault.jpg', 'HaYbaJumla', NULL, '2024-06-19 12:55:56', '2025-10-04 20:02:51', '2025-10-04 23:54:32'),
+(6, 'GBfk6o7B1Zk', 'Hari Embepvo yo uhulwa ha mbere na nkame ya dhahabu ? Epvanu kpvwana dhambi itso la siasa ?', NULL, 'https://i.ytimg.com/vi/GBfk6o7B1Zk/mqdefault.jpg', 'HaYbaJumla', NULL, '2024-04-02 09:03:03', '2025-10-04 20:02:51', '2025-10-04 23:54:32'),
+(7, 'bYUwOHd6UAU', 'NKWADZITSO : Wafu Puhu ? Ezahe ze avio esirikali ngwambao ?', NULL, 'https://i.ytimg.com/vi/bYUwOHd6UAU/mqdefault.jpg', 'HaYbaJumla', NULL, '2024-03-29 18:50:55', '2025-10-04 20:02:51', '2025-10-04 23:54:32'),
+(8, 'f8toRAEtPdg', 'Violences au Mois de Ramadan, des violences nées  de conflits politiques, foncières, sportives, ....', NULL, 'https://i.ytimg.com/vi/f8toRAEtPdg/mqdefault.jpg', 'HaYbaJumla', NULL, '2024-03-28 12:13:45', '2025-10-04 20:02:51', '2025-10-04 23:54:32'),
+(9, 'i2yGhcf1j7M', 'SENEGAL : Quelles leçons pour les opposants Comoriens qui veulent le changement ?', NULL, 'https://i.ytimg.com/vi/i2yGhcf1j7M/mqdefault.jpg', 'HaYbaJumla', NULL, '2024-03-26 13:04:57', '2025-10-04 20:02:51', '2025-10-04 23:54:32'),
+(10, 'oZyyQvflgXE', 'Nkwadzitso', NULL, 'https://i.ytimg.com/vi/oZyyQvflgXE/mqdefault.jpg', 'HaYbaJumla', NULL, '2024-03-26 11:19:24', '2025-10-04 20:02:51', '2025-10-04 23:54:32');
 
 --
 -- Index pour les tables déchargées
@@ -1378,7 +1317,7 @@ ALTER TABLE `abonnements`
 -- AUTO_INCREMENT pour la table `articles`
 --
 ALTER TABLE `articles`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT pour la table `article_interactions`
@@ -1390,25 +1329,25 @@ ALTER TABLE `article_interactions`
 -- AUTO_INCREMENT pour la table `article_tags`
 --
 ALTER TABLE `article_tags`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT pour la table `categorie_articles`
 --
 ALTER TABLE `categorie_articles`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT pour la table `categorie_media`
 --
 ALTER TABLE `categorie_media`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
 --
 -- AUTO_INCREMENT pour la table `clients`
 --
 ALTER TABLE `clients`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT pour la table `contacts`
@@ -1420,13 +1359,13 @@ ALTER TABLE `contacts`
 -- AUTO_INCREMENT pour la table `contact_messages`
 --
 ALTER TABLE `contact_messages`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT pour la table `contributions`
 --
 ALTER TABLE `contributions`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT pour la table `demande_devis`
@@ -1462,25 +1401,25 @@ ALTER TABLE `failed_jobs`
 -- AUTO_INCREMENT pour la table `genres`
 --
 ALTER TABLE `genres`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT pour la table `jobs`
 --
 ALTER TABLE `jobs`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT pour la table `localites`
 --
 ALTER TABLE `localites`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT pour la table `media`
 --
 ALTER TABLE `media`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
 -- AUTO_INCREMENT pour la table `media_interactions`
@@ -1492,7 +1431,7 @@ ALTER TABLE `media_interactions`
 -- AUTO_INCREMENT pour la table `media_tags`
 --
 ALTER TABLE `media_tags`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=47;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=41;
 
 --
 -- AUTO_INCREMENT pour la table `migrations`
@@ -1540,19 +1479,19 @@ ALTER TABLE `publicites`
 -- AUTO_INCREMENT pour la table `sondages`
 --
 ALTER TABLE `sondages`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT pour la table `sondage_utilisateurs`
 --
 ALTER TABLE `sondage_utilisateurs`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT pour la table `statut_articles`
 --
 ALTER TABLE `statut_articles`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT pour la table `statut_media`
@@ -1564,13 +1503,13 @@ ALTER TABLE `statut_media`
 -- AUTO_INCREMENT pour la table `tags_articles`
 --
 ALTER TABLE `tags_articles`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT pour la table `tags_media`
 --
 ALTER TABLE `tags_media`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT pour la table `transactions`
@@ -1582,7 +1521,7 @@ ALTER TABLE `transactions`
 -- AUTO_INCREMENT pour la table `type_articles`
 --
 ALTER TABLE `type_articles`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT pour la table `type_contacts`
@@ -1606,13 +1545,13 @@ ALTER TABLE `type_publicites`
 -- AUTO_INCREMENT pour la table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT pour la table `youtube_videos`
 --
 ALTER TABLE `youtube_videos`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- Contraintes pour les tables déchargées

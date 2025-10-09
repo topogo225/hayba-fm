@@ -37,7 +37,7 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2025 HAYBA FM. Tous droits réservés, développer par ALERTE INFO | <a href="#" class="text-white">Mentions légales</a> | <a href="#" class="text-white">Politique de confidentialité</a></p>
+            <p>&copy; 2025 HAYBA FM. Tous droits réservés, développer par <a href="ALERTE INFO" class="text-white">ALERTE INFO</a> | <a href="#" class="text-white">Mentions légales</a> | <a href="#" class="text-white">Politique de confidentialité</a></p>
         </div>
     </div>
 </footer>

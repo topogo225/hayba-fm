@@ -14,6 +14,22 @@
     
     {{-- @vite("resources/css/dashboard/partenaires.css") --}}
 
+    <!-- Summernote boostrap -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- CSS de Summernote -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.20/summernote-bs5.min.css" rel="stylesheet">
+
+    <!-- jQuery summernote -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JS de Summernote -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.20/summernote-bs5.min.js"></script>
+
+
     <link rel="stylesheet" href="{{ asset('css/dashboard/partenaires.css') }}">
 </head>
 <body>
@@ -204,77 +220,6 @@
 
             </div>
 
-            <!-- Liste des partenaires existants -->
-            <div class="partners-list-section fade-in">
-                <div class="section-header">
-                    <h3 class="section-title">
-                        <i class="fas fa-list"></i>
-                        Partenaires Existants
-                    </h3>
-                    
-                </div>
-
-                @forelse ($partenaires as $partenaire)
-                    <div id="partnersList">
-                        <!-- Partenaire -->
-                        <div class="partner-card" data-type="media" data-status="active">
-                            <div class="partner-header">
-                                <div class="partner-logo">
-                                    @if($partenaire->logo)
-                                            <img src="{{ asset('storage/'.$partenaire->logo) }}" 
-                                                alt="logo de l'entreprise" 
-                                                style="width: 80px; height: 60px; object-fit: cover; border-radius: 4px;">
-                                    @else
-                                        <i class="fas fa-newspaper"></i>
-                                    @endif
-                                </div>
-                                <div class="partner-info">
-                                    <h4 class="partner-name">{{ $partenaire->nom }}</h4>
-                                    <p class="partner-description">
-                                        {{ $partenaire->description }}
-                                    </p>
-                                    <div class="partner-meta">
-                                        <span><i class="fas fa-envelope"></i> {{ $partenaire->email }}</span>
-                                        <span><i class="fas fa-phone"></i> {{ $partenaire->contact }}</span>
-                                        <span><i class="fas fa-globe"></i> <a href="{{ $partenaire->site_web }}"> {{ $partenaire->site_web }}</a></span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="d-flex justify-content-end">
-                                {{-- modifier --}}
-                                <a href="{{ route('dashboard.partenaires.edit', $partenaire->id) }}" class="action-btn btn-edit" title="Modifier">
-                                    <i class="fas fa-edit"></i>
-                                </a>
-
-                                {{-- supprimer --}}
-                                <form method="POST" onclick="return confirm('voulez-vous supprimer le partenaire ?')" action="{{ route('dashboard.partenaires.delete', ['partenaire' => $partenaire->id]) }}">
-                                    @csrf
-                                    <button class="action-btn btn-deactivate" title="delete">
-                                        <i class="fas fa-trash"></i>
-                                    </button>
-                                </form>
-                            </div>
-                            <div class="partner-actions">
-                                <span class="status-badge status-active">Date début {{ $partenaire->date_debut }}</span>
-                                <span class="status-badge status-active">Date fin {{ $partenaire->date_fin }}</span>
-                                <span class="type-badge type-media">{{ $partenaire->type_partenariat }}</span>
-                            </div>
-                        </div>
-                    </div>
-                @empty
-                    <!-- Message si aucun résultat -->
-                    <div id="noResults" class="text-center py-5" style="display: none;">
-                        <i class="fas fa-search fa-3x text-muted mb-3"></i>
-                        <h5 class="text-muted">Aucun partenaire trouvé</h5>
-                        <p class="text-muted">Essayez de modifier vos critères de recherche</p>
-                    </div>
-                @endforelse
-                
-            </div>
-            <!-- Pagination -->
-            <div class="mt-3">
-                {{ $partenaires->links() }}
-            </div>
         </div>
     </div>
 
@@ -282,19 +227,24 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.tiny.cloud/1/xsec1m6agomkjknsjj243db2ngw6efbia80c0g83l416qykj/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
     <script>
-        tinymce.init({
-            selector: '#partnerDescription', 
-            height: 300,
-            menubar: false,
-            plugins: [
-            'advlist autolink lists link image charmap preview anchor',
-            'searchreplace visualblocks code fullscreen',
-            'insertdatetime media table paste code help wordcount'
-            ],
-            toolbar: 'undo redo | formatselect | bold italic backcolor | \
-                    alignleft aligncenter alignright alignjustify | \
-                    bullist numlist outdent indent | removeformat | help',
-            content_style: "body { font-family:Helvetica,Arial,sans-serif; font-size:14px }"
+        $(document).ready(function() {
+            $('#partnerDescription').summernote({
+                height: 400,
+                minHeight: null,
+                maxHeight: null,
+                focus: true,
+                toolbar: [
+                ['style', ['style']],
+                ['font', ['bold', 'italic', 'underline', 'strikethrough', 'clear']],
+                ['para', ['ul', 'ol', 'paragraph']],
+                ['insert', ['link', 'picture', 'video', 'table', 'hr']],
+                ['view', ['fullscreen', 'codeview', 'help']],
+                ],
+                styleTags: ['p', 'blockquote', 'pre', 'h1', 'h2', 'h3', 'h4'],
+                placeholder: 'Écris ici la description de ton article...',
+                fontNames: ['Helvetica', 'Arial', 'sans-serif'],
+                fontSizes: ['10', '12', '14', '16', '18', '24', '36']
+            });
         });
 
         // Gestion du responsive

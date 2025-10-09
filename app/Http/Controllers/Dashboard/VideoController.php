@@ -30,6 +30,20 @@ class VideoController extends Controller
         return view('dashboard.videos', compact('videos', 'categories', 'statuts'));
     }
 
+    public function list()
+    {
+        $videos = Media::whereHas('typeMedia', function ($q) {
+            $q->where('libelle', 'videos');
+        })->with(['categorieMedia', 'statutMedia', 'tags'])
+            ->latest()
+            ->paginate(10);;
+
+        $categories = CategorieMedia::all();
+        $statuts = StatutMedia::all();
+
+        return view('dashboard.videoList', compact('videos', 'categories', 'statuts'));
+    }
+
     public function create()
     {
         $categories = CategorieMedia::all();

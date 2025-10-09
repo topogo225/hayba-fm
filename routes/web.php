@@ -27,6 +27,7 @@ use App\Http\Controllers\User\UserCommentController;
 use App\Http\Controllers\User\UserContactController;
 use App\Http\Controllers\User\UserContentController;
 use App\Http\Controllers\User\UserContributionController;
+use App\Http\Controllers\User\UserDonController;
 use App\Http\Controllers\User\UserNewsletterController;
 use App\Http\Controllers\User\UserPartenaireController;
 use App\Http\Controllers\User\UserPodcastsController;
@@ -79,12 +80,14 @@ Route::middleware(['auth', 'role:admin'])->prefix('dashboard/')->name('dashboard
     // Gestion des utilisateurs
     Route::get('users', [UserController::class, 'index'])->name("users");
     Route::get('employes', [EmployeController::class, 'index'])->name("employes");
+    Route::get('Listemployes', [EmployeController::class, 'list'])->name("employes.list");
     Route::post('employes', [EmployeController::class, 'store'])->name("employes.store");
     Route::get('abonnes', [AbonneController::class, 'index'])->name('abonnes');
     Route::get('abonnements', [AbonnementController::class, 'index'])->name("abonnements");
 
     // Gestion partenaires
     Route::get('partenaires', [PartenaireController::class, 'index'])->name("partenaires.index");
+    Route::get('partenairesList', [PartenaireController::class, 'list'])->name("partenaires.list");
     Route::post('partenaires', [PartenaireController::class, 'store'])->name("partenaires.store");
     Route::post('partenaires/{partenaire}', [PartenaireController::class, 'destroy'])->name("partenaires.delete");
     Route::get('partenaires/{partenaire}/edit', [PartenaireController::class, 'edit'])->name("partenaires.edit");
@@ -92,6 +95,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('dashboard/')->name('dashboard
 
     // gestion publicité
     Route::get('publicites', [PubliciteController::class, 'index'])->name("publicites.index");
+    Route::get('publicitesList', [PubliciteController::class, 'list'])->name("publicites.list");
     Route::post('publicites', [PubliciteController::class, 'store'])->name("publicites.store");
     Route::get('publicites/{publicite}/show', [PubliciteController::class, 'store'])->name("publicites.show");
     Route::get('publicites/{publicite}/edit', [PubliciteController::class, 'store'])->name("publicites.edit");
@@ -109,6 +113,7 @@ Route::middleware(['auth', 'role:admin,employe'])->prefix('dashboard/')->name('d
 
     // Gestion du contenu
     Route::get('articles', [ArticleController::class, 'index'])->name("articles.index");
+    Route::get('listArticles', [ArticleController::class, 'list'])->name("articles.list");
     Route::get('articles/create', [ArticleController::class, 'create'])->name('articles.create');
     Route::post('articles', [ArticleController::class, 'store'])->name('articles.store');
     Route::get('articles/{article}/edit', [ArticleController::class, 'edit'])->name('articles.edit');
@@ -117,6 +122,7 @@ Route::middleware(['auth', 'role:admin,employe'])->prefix('dashboard/')->name('d
 
     // Gestion des vidéos
     Route::get('videos', [VideoController::class, 'index'])->name('videos.index'); 
+    Route::get('listVideo', [VideoController::class, 'list'])->name('videos.list'); 
     Route::get('videos/create', [VideoController::class, 'create'])->name('videos.create'); 
     Route::post('videos', [VideoController::class, 'store'])->name('videos.store'); 
     Route::get('videos/{video}/edit', [VideoController::class, 'edit'])->name('videos.edit'); 
@@ -125,6 +131,7 @@ Route::middleware(['auth', 'role:admin,employe'])->prefix('dashboard/')->name('d
 
     // Gestion des audios
     Route::get('audios', [AudioController::class, 'index'])->name("audios.index");
+    Route::get('listAudio', [AudioController::class, 'list'])->name("audios.list");
     Route::get('audios/create', [AudioController::class, 'create'])->name('audios.create'); 
     Route::post('audios', [AudioController::class, 'store'])->name('audios.store');  
     Route::get('audios/{audio}/edit', [AudioController::class, 'edit'])->name('audios.edit'); 
@@ -140,11 +147,13 @@ Route::middleware(['auth', 'role:admin,employe'])->prefix('dashboard/')->name('d
 
     // gestion des sondages
     Route::get('sondage', [SondageController::class, 'index'])->name('sondage.index');
+    Route::get('Listsondage', [SondageController::class, 'list'])->name('sondage.list');
     Route::post('sondage', [SondageController::class, 'store'])->name('sondage.store');
     Route::delete('sondage/{sondage}', [SondageController::class, 'destroy'])->name('sondage.delete');
 
     // Gestion des newsletters
     Route::get('newsletter', [NewsletterController::class, 'index'])->name('newsletters.index');
+    Route::get('newsletterList', [NewsletterController::class, 'list'])->name('newsletters.list');
     Route::post('newsletter', [NewsletterController::class, 'store'])->name('newsletters.store');
     Route::delete('newsletter/{newsletter}', [NewsletterController::class, 'destroy'])->name('newsletters.delete');
 });
@@ -154,31 +163,6 @@ Route::middleware(['auth', 'role:admin,employe'])->prefix('dashboard/')->name('d
 | user Routes
 |--------------------------------------------------------------------------
 */
-
-// Route::prefix("user")->group(function() {
-
-//     Route::get("/", [UserContentController::class, 'index'])->name("user.index");
-//     Route::post("/", [UserNewsletterController::class, 'store'])->name("user.newsletter");
-
-//     Route::get("/actualites", [UserActualiteController::class, 'index'])->name("user.actualites");
-//     Route::post("/comments", [UserCommentController::class, 'store'])->name("user.comments");
-//     Route::delete("/comments/{comment}", [UserCommentController::class, 'delete'])->name("user.comments.delete");
-//     Route::post("/actualites", [UserSondageController::class, 'store'])->name("user.sondage");
-
-//     Route::get("/actualites/{slug}", [UserActualiteController::class, 'show'])->name("user.actualites.show");
-//     // Route::post("/actualites/{slug}", [UserCommentController::class, 'store'])->name("user.actualites.comment");
-
-//     Route::get("/about", function() {
-//         return view ("user.about.index");
-//     })->name("user.about");
-
-//     Route::get("/radios", [UserAudioController::class, 'index'])->name("user.radios");
-
-//     Route::get("/publicites", [UserPartenaireController::class, 'index'])->name("user.publicites");
-
-// });
-
-
 Route::get('/', [UserContentController::class, 'index'])->name('user.index');
 
 // Newsletter
@@ -230,3 +214,21 @@ Route::post('/contribution', [UserContributionController::class, 'store'])->name
 */
 Route::post('/contact', [UserContactController::class, 'store'])->name('send-contact');
 Route::get('/contact', [UserContactController::class, 'index'])->name('user-contact.index');
+
+/*
+|--------------------------------------------------------------------------
+| dons Routes
+|--------------------------------------------------------------------------
+*/
+Route::get('/dons', function () {
+    return view ("user.dons.index");
+})->name('user.dons.index');
+
+Route::get('dons', [UserDonController::class, 'index'])->name("user.dons");
+Route::post('dons', [UserDonController::class, 'store'])->name("user.dons.store");
+
+Route::withoutMiddleware([\App\Http\Middleware\VerifyCsrfToken::class])
+    ->group(function () {
+        Route::any('dons/return', [UserDonController::class, 'paymentReturn'])->name('donation.return');
+        Route::post('dons/notify', [UserDonController::class, 'paymentNotify'])->name('donation.notify');
+    });

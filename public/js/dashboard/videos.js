@@ -85,15 +85,22 @@ document.getElementById('mediaModal')?.addEventListener('click', function(e) {
     if (e.target === this) closeMedia();
 });
 
-tinymce.init({
-    selector: '#videoDescription',
-    height: 300,
-    menubar: false,
-    plugins: [
-        'advlist autolink lists link image charmap preview anchor',
-        'searchreplace visualblocks code fullscreen',
-        'insertdatetime media table paste code help wordcount'
+$(document).ready(function() {
+  $('#videoDescription').summernote({
+    height: 400,
+    minHeight: null,
+    maxHeight: null,
+    focus: true,
+    toolbar: [
+      ['style', ['style']],
+      ['font', ['bold', 'italic', 'underline', 'strikethrough', 'clear']],
+      ['para', ['ul', 'ol', 'paragraph']],
+      ['insert', ['link', 'picture', 'video', 'table', 'hr']],
+      ['view', ['fullscreen', 'codeview', 'help']],
     ],
-    toolbar: "undo redo | styles | bold italic underline strikethrough | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | link image",
-    content_style: "body { font-family:Helvetica,Arial,sans-serif; font-size:14px }"
+    styleTags: ['p', 'blockquote', 'pre', 'h1', 'h2', 'h3', 'h4'],
+    placeholder: 'Écris ici la description de ton article...',
+    fontNames: ['Helvetica', 'Arial', 'sans-serif'],
+    fontSizes: ['10', '12', '14', '16', '18', '24', '36']
+  });
 });

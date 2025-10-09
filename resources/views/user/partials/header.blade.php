@@ -58,12 +58,17 @@
                 <li class="nav-item">
                     <a class="nav-link {{ request()->routeIs("user-contact.index") ? "active" : "" }}" href="{{ route("user-contact.index") }}">Nous contactez</a>
                 </li>
-
-                {{-- Widget Google Translate intégré --}}
-                <li class="nav-item nav-link">
-                    <div id="google_translate_element" class="translate-widget"></div>
-                </li>
+                
             </ul>
+            <a class="nav-link fw-bold text-white bg-primary px-3 py-2 rounded {{ request()->routeIs('user.dons') ? 'active' : '' }}" href="{{ route('user.dons') }}" style="color: #fff">
+                Soutenir
+            </a>
+
+            {{-- Widget Google Translate intégré --}}
+            <li class="nav-item nav-link">
+                <div id="google_translate_element" class="translate-widget"></div>
+            </li>
+
         </div>
     </div>
 </nav>

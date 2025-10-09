@@ -51,16 +51,21 @@ document.getElementById('closeAudioPopup')?.addEventListener('click', function()
     popup.style.display = 'none';
 });
 
-// TinyMCE pour description audio
-tinymce.init({
-    selector: '#audioDescription',
-    height: 400,
-    menubar: false,
-    plugins: [
-        "advlist", "anchor", "autolink", "charmap", "code", "fullscreen",
-        "help", "image", "insertdatetime", "link", "lists", "media",
-        "preview", "searchreplace", "table", "visualblocks",
+ClassicEditor
+.create(document.querySelector('#audioDescription'), {
+    toolbar: [
+        'undo', 'redo', '|',
+        'heading', '|',
+        'bold', 'italic', 'underline', 'strikethrough', '|',
+        'alignment', '|',
+        'bulletedList', 'numberedList', 'outdent', 'indent', '|',
+        'link', 'imageUpload', 'insertTable', 'mediaEmbed', '|',
+        'blockQuote', 'codeBlock', 'preview'
     ],
-    toolbar: "undo redo | styles | bold italic underline strikethrough | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | link image",
-    content_style: "body { font-family:Helvetica,Arial,sans-serif; font-size:14px }"
+})
+.then(editor => {
+    console.log('CKEditor initialized', editor);
+})
+.catch(error => {
+    console.error('CKEditor error:', error);
 });

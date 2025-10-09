@@ -14,6 +14,22 @@
     
     {{-- @vite("resources/css/dashboard/publicites.css") --}}
 
+    <!-- Summernote boostrap -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- CSS de Summernote -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.20/summernote-bs5.min.css" rel="stylesheet">
+
+    <!-- jQuery summernote -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JS de Summernote -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.20/summernote-bs5.min.js"></script>
+
+
     <link rel="stylesheet" href="{{ asset('css/dashboard/publicites.css') }}">
 </head>
 <body>
@@ -137,83 +153,6 @@
 
 	        </form>
 
-            <!-- Ads List Section -->
-            <div class="ads-section fade-in">
-                <div class="section-header">
-                    <h3 class="section-title">
-                        <i class="fas fa-list"></i>
-                        Liste des Publicités
-                        
-                    </h3>
-                    
-                    <div class="d-flex gap-2">
-                        <span class="badge bg-primary ms-2">
-                            {{ $totalPublicite }}
-                        </span>
-                    </div>
-                </div>
-
-                @forelse ($publicites as $publicite)
-                    <div class="ad-card priority-high fade-in">
-                        <div class="ad-header">
-                            <div class="ad-preview">
-                                @if($publicite->fichier)
-                                    <img src="{{ asset('storage/' . $publicite->fichier) }}" 
-                                        alt="Publicité {{ $publicite->titre }}">
-                                @else
-                                    <img src="https://via.placeholder.com/120x90/ff6b35/white?text=PUB" 
-                                        alt="Placeholder publicité">
-                                @endif
-                            </div>
-
-                            <div class="ad-info">
-                                <div class="ad-title">
-                                    {{ $publicite->titre }}
-                                </div>
-
-                                <div class="ad-partner">
-                                    <i class="fas fa-building me-1"></i>
-                                    {{ $publicite->partenaire->nom ?? 'Partenaire inconnu' }}
-                                </div>
-
-                                <div class="ad-description">
-                                    {!! $publicite->description !!}
-                                </div>
-
-                                <div class="ad-meta">
-                                    <span>
-                                        <i class="fas fa-calendar-alt"></i>
-                                        {{ optional($publicite->date_debut)->format('d M') ?? '' }} - 
-                                        {{ optional($publicite->date_fin)->format('d M Y') ?? '' }}
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="ad-actions">
-                            <form action="{{ route('dashboard.publicites.delete', $publicite->id) }}" onclick="return confirm('voulez-vous supprimer cette publicité ?')" method="POST" class="d-inline">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="action-btn btn-delete">
-                                    <i class="fas fa-trash me-1"></i> Supprimer
-                                </button>
-                            </form>
-                        </div>
-                    </div>
-                @empty
-                    <div class="alert alert-warning">Aucune publicité trouvée</div>
-                @endforelse
-
-
-                <!-- Ad Card -->
-                
-
-                <!-- Pagination -->
-                <div class="d-flex justify-content-between align-items-center mt-4 pt-4 border-top">
-                    {{ $publicites->links() }}
-                </div>
-            </div>
-
         </div>
     </div>
 
@@ -222,19 +161,24 @@
     <script src="https://cdn.tiny.cloud/1/xsec1m6agomkjknsjj243db2ngw6efbia80c0g83l416qykj/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
     
     <script>
-        tinymce.init({
-            selector: '#adDescription', 
-            height: 300,
-            menubar: false,
-            plugins: [
-            'advlist autolink lists link image charmap preview anchor',
-            'searchreplace visualblocks code fullscreen',
-            'insertdatetime media table paste code help wordcount'
-            ],
-            toolbar: 'undo redo | formatselect | bold italic backcolor | \
-                    alignleft aligncenter alignright alignjustify | \
-                    bullist numlist outdent indent | removeformat | help',
-            content_style: "body { font-family:Helvetica,Arial,sans-serif; font-size:14px }"
+        $(document).ready(function() {
+            $('#adDescription').summernote({
+                height: 400,
+                minHeight: null,
+                maxHeight: null,
+                focus: true,
+                toolbar: [
+                ['style', ['style']],
+                ['font', ['bold', 'italic', 'underline', 'strikethrough', 'clear']],
+                ['para', ['ul', 'ol', 'paragraph']],
+                ['insert', ['link', 'picture', 'video', 'table', 'hr']],
+                ['view', ['fullscreen', 'codeview', 'help']],
+                ],
+                styleTags: ['p', 'blockquote', 'pre', 'h1', 'h2', 'h3', 'h4'],
+                placeholder: 'Écris ici la description de ton article...',
+                fontNames: ['Helvetica', 'Arial', 'sans-serif'],
+                fontSizes: ['10', '12', '14', '16', '18', '24', '36']
+            });
         });
 
         document.getElementById('mobileMenuBtn').addEventListener('click', function() {

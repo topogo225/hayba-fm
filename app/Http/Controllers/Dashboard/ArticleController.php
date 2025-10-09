@@ -39,6 +39,21 @@ class ArticleController extends Controller
         return view('dashboard.articles', compact('articles', 'totalArticles', 'publishedArticles', 'draftArticles'));
     }
 
+    public function list()
+    {
+        $articles = Article::with(['categorieArticle', 'statutArticle', 'employe', 'typeArticle'])
+            ->latest()
+            ->whereNotNull('type_article_id')
+            ->paginate(10);
+
+        // Statistiques
+        $totalArticles = Article::count();
+        $publishedArticles = Article::whereHas('statutArticle', fn($q) => $q->where('libelle', 'published'))->count();
+        $draftArticles = Article::whereHas('statutArticle', fn($q) => $q->where('libelle', 'draft'))->count();
+
+        return view('dashboard.articlesList', compact('articles', 'totalArticles', 'publishedArticles', 'draftArticles'));
+    }
+
     /**
      * Show the form for creating a new resource.
      */

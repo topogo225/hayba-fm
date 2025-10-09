@@ -14,17 +14,24 @@ document.addEventListener('click', function(e) {
     }
 });
 
-tinymce.init({
-    selector: '#sondageDescription',
-    height: 400,
-    menubar: false,
-    plugins: [
-        "advlist", "anchor", "autolink", "charmap", "code", "fullscreen",
-        "help", "image", "insertdatetime", "link", "lists", "media",
-        "preview", "searchreplace", "table", "visualblocks",
-    ],
-    toolbar: "undo redo | styles | bold italic underline strikethrough | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | link image",
-    content_style: "body { font-family:Helvetica,Arial,sans-serif; font-size:14px }"
+$(document).ready(function() {
+    $('#sondageDescription').summernote({
+        height: 400,
+        minHeight: null,
+        maxHeight: null,
+        focus: true,
+        toolbar: [
+        ['style', ['style']],
+        ['font', ['bold', 'italic', 'underline', 'strikethrough', 'clear']],
+        ['para', ['ul', 'ol', 'paragraph']],
+        ['insert', ['link', 'picture', 'video', 'table', 'hr']],
+        ['view', ['fullscreen', 'codeview', 'help']],
+        ],
+        styleTags: ['p', 'blockquote', 'pre', 'h1', 'h2', 'h3', 'h4'],
+        placeholder: 'Écris ici la description de ton article...',
+        fontNames: ['Helvetica', 'Arial', 'sans-serif'],
+        fontSizes: ['10', '12', '14', '16', '18', '24', '36']
+    });
 });
 
 var pollModal = document.getElementById('pollModal');

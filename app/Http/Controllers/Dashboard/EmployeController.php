@@ -25,6 +25,12 @@ class EmployeController extends Controller
         return view ("dashboard.employes")->with("employes", $employes);
     }
 
+    public function list()
+    {
+        $employes = Employe::with(['user'])->paginate(10);
+        return view ("dashboard.employesList")->with("employes", $employes);
+    }
+
     /**
      * Show the form for creating a new resource.
      */

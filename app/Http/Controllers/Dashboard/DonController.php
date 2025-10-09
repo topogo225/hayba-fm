@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Dashboard;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Dashboard\StoreDonRequest;
 use App\Models\Don;
 use Illuminate\Http\Request;
 
@@ -13,8 +14,8 @@ class DonController extends Controller
      */
     public function index()
     {
-        $dons = Don::with('client')->paginate(10);
-        $donsCount = Don::sum('montant');
+        $dons = Don::where("statut", "paye")->paginate(10);
+        $donsCount = Don::where("statut", "paye")->sum('montant');
         return view ("dashboard.dons", compact('dons', 'donsCount'));
     }
 
@@ -29,7 +30,7 @@ class DonController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreDonRequest $request)
     {
         //
     }

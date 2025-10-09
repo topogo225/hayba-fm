@@ -116,50 +116,55 @@
                 </div>
 
                 @forelse ($dons as $don)
-                
-                    <!-- Donation -->
                     <div class="donation-card">
-                        <div class="donation-header">
-                            <div class="donor-avatar">
-                                
+                        <div class="donation-header d-flex align-items-center">
+                            <div class="donor-avatar me-3">
                             </div>
-                            <div class="donor-info">
-                                <div class="donor-name">{{ $don->client->user->nom . $don->client->user->prenom}}</div>
-                                <div class="donation-amount">{{ $don->montant }}</div>
-                            </div>
-                        </div>
-                        <div class="donation-meta">
-                            <span>
-                                <i class="fas fa-calendar-alt"></i>
-                                {{ $don->created_at->format("d/m/Y H:i:s") }}
-                            </span>
-                            <span>
-                                <i class="fas fa-credit-card"></i>
-                                {{ $don->moyen_paiement }}
-                            </span>
-                            <span>
-                                <i class="fas fa-credit-card"></i>
-                                {{ $don->reference }}
-                            </span>
-                            <span>
-                                <i class="fas fa-credit-card"></i>
-                                {{ $don->statut }}
-                            </span>
-                        </div>
-                        {{-- <div class="donation-message">
-                            "Merci pour tout ce que vous faites pour informer la jeunesse ivoirienne. Votre travail est essentiel pour notre démocratie. Continuez comme ça !"
-                        </div> --}}
-                    </div>
 
-                    <!-- Pagination -->
+                            <div class="donor-info">
+                                <div class="donor-name">{{ $don->nom }} {{ $don->prenom }}</div>
+                                <div class="donation-amount fw-bold text-success">
+                                    {{ number_format($don->montant, 0, ',', ' ') }} FCFA
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="donation-meta mt-2">
+                            <span class="me-3">
+                                <i class="fas fa-calendar-alt me-1"></i>
+                                {{ optional($don->created_at)->format('d/m/Y H:i:s') ?? '—' }}
+                            </span>
+                            
+                            <span class="me-3">
+                                <i class="fas fa-hashtag me-1"></i>
+                                {{ $don->transaction_id ?? $don->reference ?? '—' }}
+                            </span>
+
+                            <span class="me-3">
+                                <i class="fas fa-info-circle me-1"></i>
+                                {{ ucfirst($don->statut ?? '—') }}
+                            </span>
+                        </div>
+
+                        @if(!empty($don->message))
+                            <div class="donation-message mt-2">
+                                {{ $don->message }}
+                            </div>
+                        @endif
+                    </div>
+                @empty
+                    <div class="alert alert-danger">Aucun don trouvé</div>
+                @endforelse
+
+                {{-- Pagination (hors boucle) --}}
+                @if(method_exists($dons, 'links') && $dons->hasPages())
                     <div class="d-flex justify-content-between align-items-center mt-4 pt-4 border-top">
                         {{ $dons->links() }}
                     </div>
-                </div>
-            @empty
-                <div class="alert alert-danger">Aucun don trouvé</div>
-            @endforelse
+                @endif
+            </div>
 
+                
         </div>
     </div>
 

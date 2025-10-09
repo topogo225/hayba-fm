@@ -11,18 +11,66 @@ class Don extends Model
     use HasFactory;
 
     protected $fillable = [
-        'client_id',
+        'nom',
+        'prenom', 
+        'email',
+        'telephone',
+        'nationalite',
+        'pays',
+        'ville',
+        'adresse',
+        'code_postal',
         'montant',
-        'devise',
-        'moyen_paiement',
-        'reference',
+        'methode_paiement',
+        'transaction_id',
         'statut',
-        'date_confirmation',
-        'date_dons',
+        'notify_url',
+        'return_url',
+        'cinetpay_transaction_id',
+        'payment_token',
+        'date_heure_don',
     ];
 
-    public function client () : BelongsTo
+    protected $casts = [
+        'montant' => 'decimal:2',
+        'date_heure_don' => 'datetime'
+    ];
+
+    // Statuts possibles
+    const STATUT_EN_ATTENTE = 'en_attente';
+    const STATUT_PAYE = 'paye';
+    const STATUT_ECHOUE = 'echoue';
+    const STATUT_ANNULE = 'annule';
+
+    /**
+     * Générer un ID de transaction unique
+     */
+    public static function generateTransactionId()
     {
-        return $this->belongsTo(Client::class);
+        return 'DON_' . time() . '_' . rand(1000, 9999);
     }
+
+    /**
+     * Marquer comme payé
+     */
+    public function markAsPaid($cinetpayData = [])
+    {
+        $this->update([
+            'statut' => self::STATUT_PAYE,
+            'cinetpay_transaction_id' => $cinetpayData['operator_id'] ?? null,
+            'payment_token' => $cinetpayData['payment_token'] ?? null,
+            'date_heure_don' => now(),
+        ]);
+    }
+
+    /**
+     * Marquer comme échoué
+     */
+    public function markAsFailed()
+    {
+        $this->update([
+            'statut' => self::STATUT_ECHOUE
+        ]);
+    }
+
 }

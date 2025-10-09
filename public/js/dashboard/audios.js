@@ -104,16 +104,23 @@ document.getElementById('closeAudioPopup')?.addEventListener('click', function()
     popup.style.display = 'none';
 });
 
-// TinyMCE pour description audio
-tinymce.init({
-    selector: '#audioDescription',
+// summernote pour description audio
+$(document).ready(function() {
+  $('#audioDescription').summernote({
     height: 400,
-    menubar: false,
-    plugins: [
-        "advlist", "anchor", "autolink", "charmap", "code", "fullscreen",
-        "help", "image", "insertdatetime", "link", "lists", "media",
-        "preview", "searchreplace", "table", "visualblocks",
+    minHeight: null,
+    maxHeight: null,
+    focus: true,
+    toolbar: [
+      ['style', ['style']],
+      ['font', ['bold', 'italic', 'underline', 'strikethrough', 'clear']],
+      ['para', ['ul', 'ol', 'paragraph']],
+      ['insert', ['link', 'picture', 'video', 'table', 'hr']],
+      ['view', ['fullscreen', 'codeview', 'help']],
     ],
-    toolbar: "undo redo | styles | bold italic underline strikethrough | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | link image",
-    content_style: "body { font-family:Helvetica,Arial,sans-serif; font-size:14px }"
+    styleTags: ['p', 'blockquote', 'pre', 'h1', 'h2', 'h3', 'h4'],
+    placeholder: 'Écris ici la description de ton article...',
+    fontNames: ['Helvetica', 'Arial', 'sans-serif'],
+    fontSizes: ['10', '12', '14', '16', '18', '24', '36']
+  });
 });

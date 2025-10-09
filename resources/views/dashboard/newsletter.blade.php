@@ -14,6 +14,22 @@
     
     {{-- @vite("resources/css/dashboard/newsletter.css") --}}
 
+    <!-- Summernote boostrap -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- CSS de Summernote -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.20/summernote-bs5.min.css" rel="stylesheet">
+
+    <!-- jQuery summernote -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JS de Summernote -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.20/summernote-bs5.min.js"></script>
+
+
     <link rel="stylesheet" href="{{ asset('css/dashboard/newsletter.css') }}">
 </head>
 <body>
@@ -135,69 +151,7 @@
 
 
             </div>
-
-            <!-- Messages List Section -->
-            <div class="messages-section fade-in">
-
-                <div class="d-flex justify-content-between align-items-center mb-4">
-                    <h3 class="section-title">
-                        <i class="fas fa-envelope-open-text"></i>
-                        Messages Récents
-                    </h3>
-                    <span class="badge bg-primary">{{ $newlettersCount }} newsletters</span>
-                </div>
-
-                @forelse ($newsletters as $newsletter)
-
-                    <div class="message-card fade-in" data-category="{{ $newsletter->category }}" 
-                        data-full-content="{!! htmlentities($newsletter->content) !!}" data-author="{{ $newsletter->employe->user->nom ?? 'Équipe Hayba FM' }}">
-
-                        <div class="message-header">
-
-                            <div>
-                                <div class="message-title">{{ $newsletter->title }}</div>
-                                <div class="message-meta">
-                                    <span><i class="fas fa-calendar-alt me-1"></i>{{ \Carbon\Carbon::parse($newsletter->send_date)->format('d/m/Y') }}</span>
-                                    <span><i class="fas fa-clock me-1"></i>{{ \Carbon\Carbon::parse($newsletter->send_date)->format('H:i') }}</span>
-                                    <span><i class="fas fa-user me-1"></i>{{ $newsletter->employe->user->nom ?? 'Équipe Hayba FM' }}</span>
-                                </div>
-                            </div>
-
-                            @if($newsletter->send_date && \Carbon\Carbon::parse($newsletter->send_date)->isPast())
-                                <span class="status-badge status-sent">Envoyé</span>
-                            @else
-                                <span class="status-badge status-pending">Prévu</span>
-                            @endif
-                        </div>
-
-                        <div class="message-preview">
-                            {!! Str::limit(strip_tags($newsletter->content), 250) !!}
-                        </div>
-
-                        <div class="message-actions">
-                            <button href="" class="action-btn btn-view">
-                                <i class="fas fa-eye"></i> Voir
-                            </button>
-
-                            <form action="{{ route('dashboard.newsletters.delete', ['newsletter' => $newsletter->id]) }}" method="POST" class="d-inline" onsubmit="return confirm('Supprimer cette newsletter ?')">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="action-btn btn-delete">
-                                    <i class="fas fa-trash"></i> Supprimer
-                                </button>
-                            </form>
-
-                        </div>
-                    </div>
-                    
-                @empty
-                    <div class="alert alert-warning">Aucune newletter trouvée</div>
-                @endforelse
-
-            </div>
-            <div class="d-flex justify-content-between align-items-center mt-4 pt-4 border-top">
-                {{ $newsletters->links() }}
-            </div>
+            
         </div>
     </div>
 

@@ -11,6 +11,15 @@
     --sidebar-width: 280px;
 }
 
+/* ça c'est pour cke editor */
+.ck-editor__editable_inline {
+    min-height: 400px;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    padding: 1rem;
+}
+/* fin */
+
 * {
     margin: 0;
     padding: 0;

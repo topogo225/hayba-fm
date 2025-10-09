@@ -14,6 +14,22 @@
     
     {{-- @vite("resources/css/dashboard/sondage.css") --}}
 
+    <!-- Summernote boostrap -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- CSS de Summernote -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.20/summernote-bs5.min.css" rel="stylesheet">
+
+    <!-- jQuery summernote -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JS de Summernote -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.20/summernote-bs5.min.js"></script>
+
+
     <link rel="stylesheet" href="{{ asset('css/dashboard/sondage.css') }}">
 </head>
 <body>
@@ -121,151 +137,8 @@
 
             </div>
 
-            <!-- Polls List Section -->
-            <div class="polls-section fade-in">
-                <div class="section-header">
-                    <h3 class="section-title">
-                        <i class="fas fa-list"></i>
-                        Liste des sondages
-                    </h3>
-                    <span class="badge bg-info text-white">{{ $sondagesCount }} sondages</span>
-                </div>
-
-                <div class="polls-grid" id="pollsGrid">
-                    @forelse ($sondagesAll as $sondage)
-                        <div class="poll-card">
-
-                            @php
-                                $status = 'Terminé';
-                                $badgeClass = 'bg-secondary';
-
-                                if ($sondage->actif) {
-                                    $now = now();
-                                    
-                                    if ($sondage->date_debut && $sondage->date_fin && 
-                                        $now->gte($sondage->date_debut) && $now->lte($sondage->date_fin)) {
-                                        $status = 'En cours';
-                                        $badgeClass = 'bg-success';
-                                    }
-                                    elseif ($sondage->date_debut && $now->lt($sondage->date_debut)) {
-                                        $status = 'À venir';
-                                        $badgeClass = 'bg-info';
-                                    }
-                                }
-                            @endphp
-
-                            <div class="poll-header d-flex justify-content-between align-items-center">
-                                <h4 class="poll-title mb-0">{{ $sondage->titre }}</h4>
-                                <span class="badge {{ $badgeClass }}">
-                                    {{ $status }}
-                                </span>
-                            </div>
-                            
-                            <p class="poll-description mt-2">
-                                {!! Str::limit($sondage->description, 100, '...') !!}
-                            </p>
-                            
-                            <div class="poll-options">
-                                @foreach (['option1', 'option2', 'option3', 'option4'] as $opt)
-                                    @if (!empty($sondage->$opt))
-                                        @php
-                                            $votes = $sondage->participations()->where('option_choisie', $opt)->count();
-                                        @endphp
-                                        <div class="poll-option d-flex justify-content-between">
-                                            <span class="option-text">{{ $sondage->$opt }}</span>
-                                            <span class="option-votes">{{ $votes }} vote{{ $votes > 1 ? 's' : '' }}</span>
-                                        </div>
-                                    @endif
-                                @endforeach
-                            </div>
-                            
-                            <div class="poll-meta mt-3">
-                                <div class="poll-stats d-flex gap-3">
-                                    <div class="stat-item">
-                                        <i class="fas fa-users me-1"></i> 
-                                        {{ $sondage->participations_count }} participant{{ $sondage->participations_count > 1 ? 's' : '' }}
-                                    </div>
-                                    <div class="stat-item">
-                                        <i class="fas fa-calendar-alt me-1"></i> 
-                                        {{ $sondage->date_debut->format('d/m/Y H:i:s') }}
-                                    </div>
-                                    <div class="stat-item">
-                                        <i class="fas fa-clock"></i> 
-                                        {{ $sondage->date_fin->format('d/m/Y H:i:s') }}
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <form method="POST" class="poll-actions mt-3" 
-                                action="{{ route('dashboard.sondage.delete', $sondage->id) }}"
-                                onsubmit="return confirm('Voulez-vous supprimer ce sondage ?')">
-                                @csrf
-                                @method("DELETE")
-                                <button class="action-btn btn-delete">
-                                    <i class="fas fa-trash"></i> Supprimer
-                                </button>
-                            </form>
-
-                            <button type="button" class="btn btn-info btn-sm" 
-                                    data-bs-toggle="modal" 
-                                    data-bs-target="#pollModal"
-                                    data-title="{{ $sondage->titre }}"
-                                    data-description="{{ $sondage->description }}"
-                                    data-option1="{{ $sondage->option1 }}"
-                                    data-option2="{{ $sondage->option2 }}"
-                                    data-option3="{{ $sondage->option3 }}"
-                                    data-option4="{{ $sondage->option4 }}"
-                                    data-date="{{ $sondage->created_at->format('d/m/Y H:i:s') }}"
-                                    data-author= {{ $sondage->employe->user->nom }}
-                                    data-status="{{ $status }}"
-                                    >
-                                <i class="fas fa-eye me-1"></i> Voir
-                            </button>
-                        </div>
-                    @empty
-                        <div class="alert alert-warning">Aucun sondage trouvé</div>
-                    @endforelse
-                </div>
-
-
-            </div>
-            <!-- Pagination -->
-            <div class="mt-3">
-                {{ $sondagesAll->links() }}
-            </div>
         </div>
 
-    </div>
-
-    <!-- Modal -->
-    <div class="modal fade" id="pollModal" tabindex="-1" aria-labelledby="pollModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header bg-primary text-white">
-                    <h5 class="modal-title" id="pollModalLabel">
-                        <i class="fas fa-poll me-2"></i> Détails du sondage
-                    </h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fermer"></button>
-                </div>
-                <div class="modal-body">
-                    <h3 id="modalTitle"></h3>
-                    <p class="text-muted mb-2">
-                        <i class="fas fa-calendar-alt me-1"></i> <span id="modalDate"></span>
-                        <i class="fas fa-user ms-3 me-1"></i> Créé par : <span id="modalAuthor"></span>
-                        <span class="ms-3 badge" id="modalStatus"></span>
-                    </p>
-                    <hr>
-                    <div id="modalDescription" class="mb-3"></div>
-                    <div id="modalOptions">
-                        <h5>Options :</h5>
-                        <ul class="list-group" id="modalOptionsList"></ul>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
-                </div>
-            </div>
-        </div>
     </div>
 
 
@@ -273,7 +146,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.tiny.cloud/1/xsec1m6agomkjknsjj243db2ngw6efbia80c0g83l416qykj/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
     
-    @vite("resources/js/dashboard/sondage.js")
+    {{-- @vite("resources/js/dashboard/sondage.js") --}}
 
     <script src="{{ asset("js/dashboard/sondage.js") }}"></script>
 

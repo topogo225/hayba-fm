@@ -20,6 +20,13 @@ class SondageController extends Controller
         return view ("dashboard.sondage", compact('sondagesCount', 'sondagesAll'));
     }
 
+    public function list()
+    {
+        $sondagesCount = Sondage::count();
+        $sondagesAll = Sondage::withCount('participations')->latest()->paginate(10);
+        return view ("dashboard.sondageList", compact('sondagesCount', 'sondagesAll'));
+    }
+
     /**
      * Show the form for creating a new resource.
      */

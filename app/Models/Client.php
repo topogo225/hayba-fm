@@ -63,10 +63,5 @@ class Client extends Model
     {
         return $this->hasOne(NewsletterAbonne::class);
     }
-
-    public function dons () : HasMany
-    {
-        return $this->hasMany(Don::class);
-    }
 }
 

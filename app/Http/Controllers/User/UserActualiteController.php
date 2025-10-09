@@ -10,6 +10,7 @@ use App\Models\CategorieMedia;
 use App\Models\Contribution;
 use App\Models\Media;
 use App\Models\Partenaire;
+use App\Models\Publicite;
 use App\Models\Sondage;
 use App\Models\StatutArticle;
 use App\Models\StatutMedia;
@@ -114,11 +115,13 @@ class UserActualiteController extends Controller
         $contributions = Contribution::latest()->get();
         $contributionsCount = $contributions->count();
 
+        $pubs = Publicite::all();
+
         return compact(
             'articles', 'totalArticles', 'publishedArticles', 'draftArticles',
             'videos', 'categories', 'statuts', 'youtubevideos', 'typeArticles', 'typeMedia',
             'categorieArticle', 'statutArticle', 'partenaires', 'sondagesAll', 'sondagesRecents',
-            'contributions', 'contributionsCount'
+            'contributions', 'contributionsCount', 'pubs'
         );
     }
 

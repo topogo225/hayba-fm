@@ -30,6 +30,14 @@ class NewsletterController extends Controller
         return view ("dashboard.newsletter", compact('newsletters', 'newlettersCount'));
     }
 
+    public function list()
+    {
+        $newsletters = NewsLetter::paginate(10);
+        $newlettersCount = NewsLetter::count();
+
+        return view ("dashboard.newsletterList", compact('newsletters', 'newlettersCount'));
+    }
+
     /**
      * Show the form for creating a new resource.
      */

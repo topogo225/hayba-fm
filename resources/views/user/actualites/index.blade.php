@@ -100,7 +100,20 @@
                                 $categorieArticles = $articles->filter(fn($a) => $a->categorieArticle->libelle === $categorie);
                             @endphp
 
-                            @include("user.partials.pub")
+                            {{-- Affichage d'une pub --}}
+                            @if($pubs->isNotEmpty())
+                                @php
+                                    $pub = $pubs->random(); // pub aléatoire depuis la base
+                                @endphp
+                                @include("user.partials.pub", ['pub' => $pub])
+                            @else
+                                {{-- Bloc pub par défaut --}}
+                                <div class="advertisement mb-3">
+                                    <h5>Publicité par défaut</h5>
+                                    <p>Contenu de la pub par défaut</p>
+                                    <img src="{{ asset('images/default-ad.jpg') }}" alt="Pub par défaut" class="img-fluid">
+                                </div>
+                            @endif
 
                             @forelse ($categorieArticles as $article)
                                 <div class="col-md-6">
@@ -117,6 +130,7 @@
                             <br>
                         @endif
                     @endforeach
+
 
 
                 </div>

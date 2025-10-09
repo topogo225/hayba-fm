@@ -18,6 +18,12 @@ class PartenaireController extends Controller
         return view ("dashboard.partenaires")->with('partenaires', $partenaires);
     }
 
+    public function list()
+    {
+        $partenaires = Partenaire::paginate(10);
+        return view ("dashboard.partenairesList")->with('partenaires', $partenaires);
+    }
+
     /**
      * Show the form for creating a new resource.
      */

@@ -31,6 +31,21 @@ class AudioController extends Controller
         return view('dashboard.audios', compact('audios', 'categories', 'statuts'));
     }
 
+    public function list ()
+    {
+        $audios = Media::with(['categorieMedia', 'statutMedia', 'tags'])
+            ->whereHas('typeMedia', function($query) {
+                $query->where('libelle', 'audio');
+            })
+            ->latest()
+            ->paginate(10);
+
+        $categories = CategorieMedia::all();
+        $statuts = StatutMedia::all();
+
+        return view('dashboard.audioList', compact('audios', 'categories', 'statuts'));
+    }
+
     public function create()
     {
         $categories = CategorieMedia::all();

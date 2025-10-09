@@ -14,6 +14,22 @@
     
     {{-- @vite("resources/css/dashboard/audios.css") --}}
 
+    <!-- Summernote boostrap -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- CSS de Summernote -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.20/summernote-bs5.min.css" rel="stylesheet">
+
+    <!-- jQuery summernote -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JS de Summernote -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.20/summernote-bs5.min.js"></script>
+
+
     <link rel="stylesheet" href="{{ asset('css/dashboard/audios.css') }}">
 </head>
 <body>
@@ -218,162 +234,7 @@
 
             </div>
 
-            <!-- Audio Preview Player (Hidden by default) -->
-            <div class="content-section" id="audioPreview" style="display: none;">
-                <div class="section-header">
-                    <h3 class="section-title">
-                        <i class="fas fa-play-circle me-2"></i>
-                        Prévisualisation
-                    </h3>
-                </div>
-                <div class="audio-player">
-                    <button class="play-btn" id="previewPlayBtn">
-                        <i class="fas fa-play"></i>
-                    </button>
-                    <div class="audio-info">
-                        <h6 class="audio-title" id="previewTitle">Titre de l'audio</h6>
-                        <div class="audio-duration" id="previewDuration">00:00 / 00:00</div>
-                    </div>
-                    <audio id="previewAudioElement" style="display: none;"></audio>
-                </div>
-            </div>
-
-            <!-- Audio List -->
-            <div class="content-section">
-                <div class="section-header">
-
-                    <h3 class="section-title">
-                        <i class="fas fa-list me-2"></i>
-                        Liste des podcasts
-                    </h3>
-
-                </div>
-                
-                <div class="table-responsive">
-                    <table class="table">
-                        <thead>
-                            <tr>
-                                <th>Titres</th>
-                                <th>Ajouté par</th>
-                                <th>descriptions</th>
-                                <th>Catégories</th>
-                                <th>Statuts</th>
-                                <th>Dates d'ajout</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-
-                        <tbody>
-                            @forelse ($audios as $audio)
-                                <tr>
-                                    <td>
-                                        <div class="d-flex align-items-center">
-                                            <div class="audio-thumbnail me-3">
-                                                <i class="fas fa-music"></i>
-                                            </div>
-                                            <div>
-                                                <strong>{{ $audio->titre }}</strong>
-                                                <br>
-                                                <small class="text-muted">
-                                                    @foreach($audio->tags as $tag)
-                                                        #{{ $tag->libelle }} 
-                                                    @endforeach
-                                                </small>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td>{{ $audio->employe->user?->nom ?? 'Inconnu' }}</td>
-                                    <td>{!! Str::limit(strip_tags($audio->description), 200, '...') !!}</td>
-                                    <td>
-                                        <span class="badge bg-primary">{{ $audio->categorieMedia?->libelle ?? '-' }}</span>
-                                    </td>
-                                    <td>
-                                        <span class="status-badge status-{{ $audio->statutMedia?->libelle ?? 'inactive' }}">
-                                            {{ ucfirst($audio->statutMedia?->libelle ?? 'Inactif') }}
-                                        </span>
-                                    </td>
-                                    <td>{{ $audio->created_at->format('d/m/Y') ?? '-' }}</td>
-
-                                    @if ($audio->employe_id === auth()->user()->employe->id)
-                                        <td>
-                                            <div class="action-buttons">
-                                                <a href="{{ route('dashboard.audios.edit', $audio) }}" class="action-btn edit" title="Éditer">
-                                                    <i class="fas fa-edit"></i>
-                                                </a>
-
-                                                @if($audio->url)
-                                                    <a href="{{ $audio->url }}" target="_blank" class="action-btn download" title="Ouvrir le lien">
-                                                        <i class="fas fa-link"></i>
-                                                    </a>
-
-                                                    <button class="action-btn download" 
-                                                            onclick="playAudio('{{ $audio->url }}', '{{ $audio->titre }}')">
-                                                        <i class="fas fa-play"></i>
-                                                    </button>
-                                                @endif
-                                                
-                                                <form action="{{ route('dashboard.audios.destroy', $audio) }}" method="POST" style="display:inline-block;">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="submit" class="action-btn delete" title="Supprimer" onclick="return confirm('Voulez-vous vraiment supprimer cet audio ?');">
-                                                        <i class="fas fa-trash"></i>
-                                                    </button>
-                                                </form>
-                                            </div>
-                                        </td>
-                                    @endif
-                                </tr>
-                            @empty
-                                <tr>
-                                    <td colspan="7" class="text-center">
-                                        <div class="alert alert-warning">
-                                            Aucun audio trouvé.
-                                        </div>
-                                    </td>
-                                </tr>
-                            @endforelse
-                        </tbody>
-
-
-
-                    </table>
-                </div>
-
-                
-                
-                <!-- Pagination -->
-                <nav aria-label="Navigation des pages" class="mt-4">
-                    {{ $audios->links() }}
-                </nav>
-            </div>
-
-            <div id="audioPopup" style="
-                display:none; position:fixed; inset:0; width:100%; height:100vh;
-                background: rgba(0,0,0,0.8); justify-content:center; align-items:center;
-                z-index:99999; backdrop-filter: blur(3px);">
-                <div style="
-                    position:relative; max-width:700px; width:90%; background:#fff;
-                    border-radius:10px; padding:20px; box-shadow:0 4px 20px rgba(0,0,0,0.3);">
-                    <button id="closeAudioPopup"
-                            style="position:absolute; top:10px; right:10px; font-size:24px;
-                            background:none; border:none; cursor:pointer; color:#333;">
-                        &times;
-                    </button>
-
-                    <h4 id="audioPopupTitle" style="margin-bottom:15px; text-align:center;">
-                        Lecture audio
-                    </h4>
-
-                    <div style="position:relative; width:100%; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:8px;">
-                        <iframe id="audioIframe"
-                                src=""
-                                allow="autoplay"
-                                allowfullscreen
-                                style="position:absolute; top:0; left:0; width:100%; height:100%; border:none;">
-                        </iframe>
-                    </div>
-                </div>
-            </div>
+            
 
 
         </div>

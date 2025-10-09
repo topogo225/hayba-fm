@@ -25,6 +25,17 @@ class PubliciteController extends Controller
         return view ("dashboard.publicites", compact('partenaires', 'publicites', 'totalPublicite'));
     }
 
+    public function list()
+    {
+        $partenaires = Partenaire::all();
+
+        $publicites = Publicite::paginate();
+
+        $totalPublicite = Publicite::count();
+
+        return view ("dashboard.publicitesList", compact('partenaires', 'publicites', 'totalPublicite'));
+    }
+
     /**
      * Show the form for creating a new resource.
      */

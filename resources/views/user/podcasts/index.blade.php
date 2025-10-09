@@ -157,11 +157,38 @@
                                             </audio>
                                         @else
                                             <div class="ratio ratio-16x9 mb-3">
-                                                @php
+                                                {{-- @php
                                                     $isYouTube = Str::contains($podcast->url, ['youtube.com', 'youtu.be']);
                                                     $embedUrl = $isYouTube
                                                         ? 'https://www.youtube.com/embed/' . Str::after($podcast->url, 'v=')
                                                         : $podcast->url;
+                                                @endphp --}}
+
+                                                @php
+                                                    $isYouTube = Str::contains($podcast->url, ['youtube.com', 'youtu.be']);
+                                                    $embedUrl = '';
+                                                    $podcastId = '';
+                                                    
+                                                    if ($isYouTube) {
+                                                        // Extraire l'ID YouTube selon le format de l'URL
+                                                        if (Str::contains($podcast->url, 'youtu.be/')) {
+                                                            // Format: https://youtu.be/VIDEO_ID
+                                                            $podcastId = Str::afterLast($podcast->url, 'youtu.be/');
+                                                            $podcastId = Str::before($podcastId, '?');
+                                                        } elseif (Str::contains($video->url, 'youtube.com/watch')) {
+                                                            // Format: https://www.youtube.com/watch?v=VIDEO_ID
+                                                            parse_str(parse_url($podcast->url, PHP_URL_QUERY), $params);
+                                                            $podcastId = $params['v'] ?? '';
+                                                        } elseif (Str::contains($podcast->url, 'youtube.com/embed/')) {
+                                                            // Format: https://www.youtube.com/embed/VIDEO_ID
+                                                            $podcastId = Str::afterLast($video->url, 'embed/');
+                                                            $podcastId = Str::before($podcastId, '?');
+                                                        }
+                                                        
+                                                        $embedUrl = 'https://www.youtube.com/embed/' . $podcastId;
+                                                    } else {
+                                                        $embedUrl = $podcast->url;
+                                                    }
                                                 @endphp
 
                                                 @if($isYouTube)
